@@ -40,6 +40,9 @@ func _ready() -> void:
 	$MainVBox/ScrollArea/Margin/ContentVBox/MenuGrid/CardPeta/HBox/Txt/Sub.text = "Jelajah sebaran situs Jabar"
 	$MainVBox/ScrollArea/Margin/ContentVBox/MenuGrid/CardKuis/HBox/Txt/Sub.text = "Uji wawasan 10 soal sejarah"
 
+	# Sambungkan tombol Pustaka di navbar bawah
+	$MainVBox/BottomNav/NavHBox/NavPustakaItem/BtnNavPustaka.pressed.connect(func(): get_tree().change_scene_to_file("res://Pustaka.tscn"))
+
 	_start_floating_animation()
 
 
@@ -53,21 +56,20 @@ func _start_floating_animation() -> void:
 
 
 func _on_btn_mulai_ar_pressed() -> void:
-	print("Buka Kamera AR Candi Cangkuang")
-	# Nanti ganti dengan: get_tree().change_scene_to_file("res://ARCamera.tscn")
+	get_tree().change_scene_to_file("res://ARCamera.tscn")
 
 
 func _on_btn_modul_pressed() -> void:
-	print("Buka Modul Materi")
+	get_tree().change_scene_to_file("res://ModulMateri.tscn")
 
 
 func _on_btn_kamera_ar_pressed() -> void:
-	print("Buka Kamera AR")
+	get_tree().change_scene_to_file("res://ARCamera.tscn")
 
 
 func _on_btn_peta_pressed() -> void:
-	print("Buka Peta & Lini Masa")
+	get_tree().change_scene_to_file("res://PetaLiniMasa.tscn")
 
 
 func _on_btn_kuis_pressed() -> void:
-	print("Buka Kuis Evaluasi")
+	get_tree().change_scene_to_file("res://Kuis.tscn")

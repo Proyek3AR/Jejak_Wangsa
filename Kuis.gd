@@ -1,0 +1,215 @@
+extends Control
+
+# Data soal sementara untuk uji coba tampilan (nanti disambungkan ke API Yasmin)
+var daftar_soal := [
+	{
+		"topik": "Kerajaan Tarumanagara & Candi Cangkuang",
+		"pertanyaan": "Candi Cangkuang merupakan peninggalan bersejarah yang unik di Jawa Barat karena memadukan unsur kebudayaan Hindu dan Islam. Di pulau manakah candi ini berada?",
+		"pilihan": [
+			"Pulau Situ Cangkuang, Leles (Garut, Jawa Barat)",
+			"Kepulauan Seribu, Jakarta",
+			"Pulau Samosir, Danau Toba",
+			"Nusa Penida, Klungkung"
+		],
+		"jawaban_benar": 0
+	},
+	{
+		"topik": "Kerajaan Tarumanagara",
+		"pertanyaan": "Prasasti Ciaruteun di Bogor memuat pahatan sepasang telapak kaki raja yang diibaratkan sebagai telapak kaki Dewa Wisnu. Siapakah nama raja tersebut?",
+		"pilihan": [
+			"Raja Mulawarman",
+			"Raja Purnawarman",
+			"Raja Sanjaya",
+			"Raja Airlangga"
+		],
+		"jawaban_benar": 1
+	},
+	{
+		"topik": "Prasasti Tugu",
+		"pertanyaan": "Berdasarkan Prasasti Tugu, Raja Purnawarman memerintahkan penggalian Sungai Candrabhaga dan Sungai Gomati sepanjang 6.122 busur. Apa tujuan utama proyek tersebut?",
+		"pilihan": [
+			"Membangun benteng pertahanan laut",
+			"Pengendalian banjir musiman dan saluran irigasi pertanian",
+			"Tempat upacara keagamaan kerajaan",
+			"Jalur perdagangan khusus kapal asing"
+		],
+		"jawaban_benar": 1
+	}
+]
+
+var indeks_soal := 0
+var skor := 0
+var jumlah_benar := 0
+var pilihan_aktif := -1
+
+var style_card_normal: StyleBoxFlat
+var style_card_active: StyleBoxFlat
+var style_badge_normal: StyleBoxFlat
+var style_badge_active: StyleBoxFlat
+
+@onready var lbl_soal_ke: Label = %LblSoalKe
+@onready var lbl_skor: Label = %LblSkor
+@onready var lbl_persen: Label = %LblPersen
+@onready var progress_bar: ProgressBar = %ProgressBar
+@onready var lbl_topik: Label = %LblTopik
+@onready var lbl_pertanyaan: Label = %LblPertanyaan
+@onready var btn_selanjutnya: Button = %BtnSelanjutnya
+
+@onready var quiz_scroll: ScrollContainer = %QuizScroll
+@onready var bottom_actions: PanelContainer = %BottomActions
+@onready var result_panel: CenterContainer = %ResultPanel
+@onready var lbl_skor_akhir: Label = %LblSkorAkhir
+@onready var lbl_rincian_benar: Label = %LblRincianBenar
+@onready var lbl_predikat: Label = %LblPredikat
+@onready var input_nama: LineEdit = %InputNama
+@onready var btn_kirim_nilai: Button = %BtnKirimNilai
+@onready var lbl_status_kirim: Label = %LblStatusKirim
+
+@onready var kartu_opsi: Array[PanelContainer] = [%CardA, %CardB, %CardC, %CardD]
+@onready var badge_opsi: Array[PanelContainer] = [%BadgeA, %BadgeB, %BadgeC, %BadgeD]
+@onready var teks_opsi: Array[Label] = [%TxtA, %TxtB, %TxtC, %TxtD]
+@onready var radio_opsi: Array[Label] = [%RadioA, %RadioB, %RadioC, %RadioD]
+
+
+func _ready() -> void:
+	_siapkan_style()
+	result_panel.visible = false
+	_tampilkan_soal()
+	input_nama.add_theme_color_override("caret_color", Color(0.29, 0.145, 0.067, 1))
+	input_nama.caret_blink = true
+
+
+func _siapkan_style() -> void:
+	style_card_normal = StyleBoxFlat.new()
+	style_card_normal.bg_color = Color(1, 1, 1, 1)
+	style_card_normal.border_width_left = 2
+	style_card_normal.border_width_top = 2
+	style_card_normal.border_width_right = 2
+	style_card_normal.border_width_bottom = 2
+	style_card_normal.border_color = Color(0.92, 0.89, 0.84, 1)
+	style_card_normal.set_corner_radius_all(20)
+	style_card_normal.content_margin_left = 16
+	style_card_normal.content_margin_top = 16
+	style_card_normal.content_margin_right = 16
+	style_card_normal.content_margin_bottom = 16
+
+	style_card_active = style_card_normal.duplicate()
+	style_card_active.bg_color = Color(0.349, 0.788, 0.729, 0.16)
+	style_card_active.border_color = Color(0.349, 0.788, 0.729, 1)
+
+	style_badge_normal = StyleBoxFlat.new()
+	style_badge_normal.bg_color = Color(0.96, 0.94, 0.90, 1)
+	style_badge_normal.set_corner_radius_all(22)
+
+	style_badge_active = StyleBoxFlat.new()
+	style_badge_active.bg_color = Color(0.349, 0.788, 0.729, 1)
+	style_badge_active.set_corner_radius_all(22)
+
+
+func _tampilkan_soal() -> void:
+	pilihan_aktif = -1
+	btn_selanjutnya.disabled = true
+
+	var total := daftar_soal.size()
+	var soal: Dictionary = daftar_soal[indeks_soal]
+
+	lbl_soal_ke.text = "Soal %d/%d" % [indeks_soal + 1, total]
+	lbl_skor.text = "Skor: %d" % skor
+
+	var persen := int(round(float(indeks_soal + 1) / float(total) * 100.0))
+	lbl_persen.text = "%d%%" % persen
+	progress_bar.max_value = total
+	progress_bar.value = indeks_soal + 1
+
+	lbl_topik.text = "Topik: " + soal["topik"]
+	lbl_pertanyaan.text = soal["pertanyaan"]
+
+	for i in range(4):
+		teks_opsi[i].text = soal["pilihan"][i]
+	_perbarui_tampilan_opsi()
+
+	if indeks_soal == total - 1:
+		btn_selanjutnya.text = "Selesai ✓"
+	else:
+		btn_selanjutnya.text = "Selanjutnya →"
+
+
+func _perbarui_tampilan_opsi() -> void:
+	for i in range(4):
+		var aktif := (i == pilihan_aktif)
+		kartu_opsi[i].add_theme_stylebox_override("panel", style_card_active if aktif else style_card_normal)
+		badge_opsi[i].add_theme_stylebox_override("panel", style_badge_active if aktif else style_badge_normal)
+		radio_opsi[i].text = "●" if aktif else "○"
+		radio_opsi[i].add_theme_color_override("font_color", Color(0.09, 0.45, 0.41, 1) if aktif else Color(0.65, 0.58, 0.52, 1))
+
+
+func _pilih_jawaban(indeks: int) -> void:
+	pilihan_aktif = indeks
+	btn_selanjutnya.disabled = false
+	_perbarui_tampilan_opsi()
+
+
+func _on_btn_a_pressed() -> void:
+	_pilih_jawaban(0)
+
+
+func _on_btn_b_pressed() -> void:
+	_pilih_jawaban(1)
+
+
+func _on_btn_c_pressed() -> void:
+	_pilih_jawaban(2)
+
+
+func _on_btn_d_pressed() -> void:
+	_pilih_jawaban(3)
+
+
+func _on_btn_selanjutnya_pressed() -> void:
+	if pilihan_aktif == -1:
+		return
+
+	var soal: Dictionary = daftar_soal[indeks_soal]
+	if pilihan_aktif == soal["jawaban_benar"]:
+		jumlah_benar += 1
+		skor = int(round(float(jumlah_benar) / float(daftar_soal.size()) * 100.0))
+
+	indeks_soal += 1
+	if indeks_soal < daftar_soal.size():
+		_tampilkan_soal()
+	else:
+		_tampilkan_hasil()
+
+
+func _tampilkan_hasil() -> void:
+	quiz_scroll.visible = false
+	bottom_actions.visible = false
+	result_panel.visible = true
+	lbl_skor_akhir.text = "%d" % skor
+	lbl_rincian_benar.text = "Benar %d dari %d Soal" % [jumlah_benar, daftar_soal.size()]
+	if skor >= 80:
+		lbl_predikat.text = "Luar Biasa! Penguasaan materi sangat baik."
+	elif skor >= 60:
+		lbl_predikat.text = "Bagus! Terus pelajari modul & AR-nya ya."
+	else:
+		lbl_predikat.text = "Yuk baca lagi Modul Materi & coba AR-nya!"
+	lbl_status_kirim.text = ""
+
+
+func _on_btn_kirim_nilai_pressed() -> void:
+	var nama := input_nama.text.strip_edges()
+	if nama.is_empty():
+		lbl_status_kirim.text = "Isi nama kamu dulu ya sebelum mengirim nilai."
+		return
+	# Nanti disambungkan ke HTTPRequest API Yasmin di sini
+	$MainVBox/ResultPanel/ResultCard/RVBox/LblInstruksiNama.visible = false
+	input_nama.visible = false
+	btn_kirim_nilai.visible = false
+	lbl_status_kirim.add_theme_font_size_override("font_size", 16)
+	lbl_status_kirim.text = "✓ Nilai atas nama '%s' (%d / 100) berhasil tercatat di rekap guru!" % [nama, skor]
+
+func _on_btn_kembali_pressed() -> void:
+	if ResourceLoader.exists("res://Home.tscn"):
+		get_tree().change_scene_to_file("res://Home.tscn")
+	elif ResourceLoader.exists("res://Home (1).tscn"):
+		get_tree().change_scene_to_file("res://Home (1).tscn")

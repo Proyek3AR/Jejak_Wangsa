@@ -1,0 +1,779 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://PetaLiniMasa.gd" id="1_peta_gd"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_home.png" id="2_home"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_peta.png" id="3_peta"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_ar_dark.png" id="4_ar_d"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_pustaka.png" id="5_pustaka"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_pin.png" id="6_pin"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_ar_white.png" id="7_ar_w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
+bg_color = Color(0.992, 0.965, 0.925, 1)
+border_width_bottom = 1
+border_color = Color(0.92, 0.89, 0.84, 1)
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_filter_normal"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.90, 0.87, 0.82, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_filter_active"]
+bg_color = Color(0.49, 0.96, 0.88, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map_card"]
+bg_color = Color(0.969, 0.945, 0.902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.90, 0.86, 0.79, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="GDScript" id="GDScript_map_art"]
+script/source = "extends Control
+
+func _draw() -> void:
+	var w := size.x
+	var h := size.y
+	# Laut Jawa bagian atas dengan garis pantai melengkung halus
+	draw_rect(Rect2(0, 0, w, 105), Color(0.895, 0.955, 0.945, 1))
+	draw_circle(Vector2(w * 0.25, 165), 110, Color(0.969, 0.945, 0.902, 1))
+	draw_circle(Vector2(w * 0.75, 175), 120, Color(0.969, 0.945, 0.902, 1))
+
+	# Kontur dataran tinggi Bogor & Priangan
+	draw_circle(Vector2(180, 235), 72, Color(0.925, 0.894, 0.835, 0.65))
+	draw_circle(Vector2(470, 290), 88, Color(0.925, 0.894, 0.835, 0.7))
+
+	# Jalur Sungai Gomati (garis putus-putus tosca)
+	draw_dashed_line(Vector2(290, 115), Vector2(165, 225), Color(0.349, 0.788, 0.729, 0.75), 3.0, 8.0)
+	# Jalur Sungai Citarum menuju Priangan (garis lengkung tosca)
+	var pts := PackedVector2Array([Vector2(315, 108), Vector2(345, 185), Vector2(410, 245), Vector2(475, 290)])
+	draw_polyline(pts, Color(0.349, 0.788, 0.729, 0.8), 3.5, true)
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_white"]
+bg_color = Color(1, 1, 1, 0.94)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pin_white"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.90, 0.86, 0.80, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pin_mint"]
+bg_color = Color(0.349, 0.788, 0.729, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pin_coral"]
+bg_color = Color(0.98, 0.49, 0.38, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_label_dark"]
+bg_color = Color(0.22, 0.11, 0.05, 0.94)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_white"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.93, 0.90, 0.85, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_mint"]
+bg_color = Color(0.49, 0.96, 0.88, 0.75)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_photo_box"]
+bg_color = Color(0.945, 0.918, 0.875, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_outline"]
+bg_color = Color(0.973, 0.957, 0.929, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.89, 0.85, 0.79, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_coral"]
+bg_color = Color(0.98, 0.49, 0.38, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_nav"]
+bg_color = Color(0.992, 0.973, 0.941, 1)
+border_width_top = 1
+border_color = Color(0.92, 0.89, 0.84, 1)
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nav_active"]
+bg_color = Color(0.553, 0.961, 0.894, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[node name="PetaLiniMasa" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_peta_gd")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.992, 0.965, 0.925, 1)
+
+[node name="MainVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopBar" type="PanelContainer" parent="MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
+
+[node name="HBox" type="HBoxContainer" parent="MainVBox/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnKembali" type="Button" parent="MainVBox/TopBar/HBox"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 24
+text = "←"
+flat = true
+
+[node name="Title" type="Label" parent="MainVBox/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 22
+text = "Peta Sebaran Situs"
+
+[node name="ScrollArea" type="ScrollContainer" parent="MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="MainVBox/ScrollArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="FilterRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnSemua" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.35, 0.31, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_filter_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_filter_active")
+toggle_mode = true
+button_pressed = true
+text = "Semua Situs"
+
+[node name="BtnTaruma" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.35, 0.31, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_filter_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_filter_active")
+toggle_mode = true
+text = "Tarumanagara"
+
+[node name="BtnSunda" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.35, 0.31, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_filter_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_filter_active")
+toggle_mode = true
+text = "Sunda Kuno"
+
+[node name="MapCard" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox"]
+clip_children = 2
+custom_minimum_size = Vector2(0, 440)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_map_card")
+
+[node name="MapCanvas" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/MapCard"]
+layout_mode = 2
+
+[node name="MapArtwork" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_map_art")
+
+[node name="SeaLbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 140.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.18, 0.52, 0.48, 0.8)
+theme_override_font_sizes/font_size = 13
+text = "LAUT JAWA"
+
+[node name="GomatiLbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 140.0
+offset_right = 350.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 0.7)
+theme_override_font_sizes/font_size = 11
+text = "Saluran Gomati"
+
+[node name="CitarumLbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+layout_mode = 0
+offset_left = 385.0
+offset_top = 200.0
+offset_right = 515.0
+offset_bottom = 222.0
+theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 0.7)
+theme_override_font_sizes/font_size = 11
+text = "Sungai Citarum"
+
+[node name="PrianganLbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -34.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 0.7)
+theme_override_font_sizes/font_size = 13
+text = "Dataran Tinggi Priangan"
+horizontal_alignment = 2
+
+[node name="TagJabar" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 190.0
+offset_bottom = 48.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill_white")
+
+[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas/TagJabar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 12
+text = "● JAWA BARAT KUNO"
+
+[node name="PinTugu" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 290.0
+offset_top = 74.0
+offset_right = 342.0
+offset_bottom = 126.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_pin_mint")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pin_mint")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pin_mint")
+text = "Tugu"
+
+[node name="PinCiaruteun" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 115.0
+offset_top = 160.0
+offset_right = 175.0
+offset_bottom = 212.0
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_pin_white")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pin_white")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pin_white")
+text = "Ciaruteun"
+
+[node name="PinKebonKopi" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 195.0
+offset_top = 225.0
+offset_right = 265.0
+offset_bottom = 277.0
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_pin_white")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pin_white")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pin_white")
+text = "K. Kopi"
+
+[node name="PinCangkuang" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 445.0
+offset_top = 262.0
+offset_right = 515.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_pin_coral")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pin_coral")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pin_coral")
+text = "Candi"
+
+[node name="SelectedPill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 216.0
+offset_right = 610.0
+offset_bottom = 250.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_label_dark")
+
+[node name="LblPinLabel" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas/SelectedPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "★ Candi Cangkuang"
+horizontal_alignment = 1
+
+[node name="SiteCard" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
+
+[node name="SVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BadgeRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PillAktif" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BadgeRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill_mint")
+
+[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BadgeRow/PillAktif"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
+theme_override_font_sizes/font_size = 12
+text = "✓ Situs Terpilih"
+
+[node name="LblEra" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BadgeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
+theme_override_font_sizes/font_size = 13
+text = "Abad VIII Masehi • Sunda Kuno"
+
+[node name="LblNama" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 21
+text = "Candi Cangkuang & Situ Cangkuang"
+autowrap_mode = 3
+
+[node name="LocRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PinIcon" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/LocRow"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("6_pin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblLokasi" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/LocRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
+theme_override_font_sizes/font_size = 14
+text = "Kec. Leles, Kabupaten Garut, Jawa Barat"
+
+[node name="ContentRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HighlightBox" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/ContentRow"]
+clip_children = 2
+custom_minimum_size = Vector2(225, 168)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_photo_box")
+
+[node name="SiteImage" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/ContentRow/HighlightBox"]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="InfoCol" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/ContentRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="BannerCap" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/ContentRow/InfoCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill_mint")
+
+[node name="LblTagFoto" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/ContentRow/InfoCol/BannerCap"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
+theme_override_font_sizes/font_size = 11
+text = "Candi Hindu Tatar Sunda"
+autowrap_mode = 3
+
+[node name="LblKet" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/ContentRow/InfoCol"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.33, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "Deskripsi situs tampil di sini..."
+autowrap_mode = 3
+
+[node name="BtnRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnRincianBox" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_btn_outline")
+
+[node name="HBox" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnRincianBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnRincianBox/HBox"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_pustaka")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnRincianBox/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 15
+text = "Rincian Situs"
+
+[node name="BtnRincian" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnRincianBox"]
+layout_mode = 2
+flat = true
+
+[node name="BtnMulaiARBox" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_btn_coral")
+
+[node name="HBox" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnMulaiARBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnMulaiARBox/HBox"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("7_ar_w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnMulaiARBox/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Mulai AR"
+
+[node name="BtnMulaiAR" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnMulaiARBox"]
+layout_mode = 2
+flat = true
+
+[node name="BottomNav" type="PanelContainer" parent="MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bottom_nav")
+
+[node name="NavHBox" type="HBoxContainer" parent="MainVBox/BottomNav"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="NavHomeItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_transparent")
+
+[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavHomeItem"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavHomeItem/VBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_home")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavHomeItem/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 13
+text = "Home"
+horizontal_alignment = 1
+
+[node name="BtnNavHome" type="Button" parent="MainVBox/BottomNav/NavHBox/NavHomeItem"]
+layout_mode = 2
+flat = true
+
+[node name="NavPetaPill" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_nav_active")
+
+[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavPetaPill"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavPetaPill/VBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_peta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavPetaPill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
+theme_override_font_sizes/font_size = 13
+text = "Peta"
+horizontal_alignment = 1
+
+[node name="NavARItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_transparent")
+
+[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavARItem"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavARItem/VBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("4_ar_d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavARItem/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 13
+text = "Kamera AR"
+horizontal_alignment = 1
+
+[node name="BtnNavAR" type="Button" parent="MainVBox/BottomNav/NavHBox/NavARItem"]
+layout_mode = 2
+flat = true
+
+[node name="NavPustakaItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_transparent")
+
+[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavPustakaItem"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavPustakaItem/VBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("5_pustaka")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavPustakaItem/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 13
+text = "Pustaka"
+horizontal_alignment = 1
+
+[node name="BtnNavPustaka" type="Button" parent="MainVBox/BottomNav/NavHBox/NavPustakaItem"]
+layout_mode = 2
+flat = true
+
+[connection signal="pressed" from="MainVBox/TopBar/HBox/BtnKembali" to="." method="_on_btn_kembali_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/FilterRow/BtnSemua" to="." method="_on_btn_semua_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/FilterRow/BtnTaruma" to="." method="_on_btn_taruma_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/FilterRow/BtnSunda" to="." method="_on_btn_sunda_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas/PinTugu" to="." method="_on_pin_tugu_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas/PinCiaruteun" to="." method="_on_pin_ciaruteun_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas/PinKebonKopi" to="." method="_on_pin_kebonkopi_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/MapCard/MapCanvas/PinCangkuang" to="." method="_on_pin_cangkuang_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnRincianBox/BtnRincian" to="." method="_on_btn_rincian_pressed"]
+[connection signal="pressed" from="MainVBox/ScrollArea/Margin/VBox/SiteCard/SVBox/BtnRow/BtnMulaiARBox/BtnMulaiAR" to="." method="_on_btn_mulai_ar_pressed"]
+[connection signal="pressed" from="MainVBox/BottomNav/NavHBox/NavHomeItem/BtnNavHome" to="." method="_on_btn_kembali_pressed"]
+[connection signal="pressed" from="MainVBox/BottomNav/NavHBox/NavARItem/BtnNavAR" to="." method="_on_btn_mulai_ar_pressed"]

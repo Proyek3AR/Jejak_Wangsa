@@ -1,0 +1,460 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://ARCamera.gd" id="1_ar_gd"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_ar_dark.png" id="2_ar_d"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_modul.png" id="3_modul"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_white"]
+bg_color = Color(1, 1, 1, 0.92)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_circle_white"]
+bg_color = Color(1, 1, 1, 0.92)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner_espresso"]
+bg_color = Color(0.29, 0.145, 0.067, 0.94)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_white"]
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.89, 0.84, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_mint"]
+bg_color = Color(0.49, 0.96, 0.88, 0.7)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag_peach"]
+bg_color = Color(0.98, 0.49, 0.38, 0.16)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_beige"]
+bg_color = Color(0.94, 0.91, 0.86, 0.96)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 10.0
+content_margin_top = 14.0
+content_margin_right = 10.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_coral_soft"]
+bg_color = Color(0.98, 0.49, 0.38, 0.25)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 10.0
+content_margin_top = 14.0
+content_margin_right = 10.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_mint_soft"]
+bg_color = Color(0.349, 0.788, 0.729, 0.72)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 10.0
+content_margin_top = 14.0
+content_margin_right = 10.0
+content_margin_bottom = 14.0
+
+[node name="ARCamera" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ar_gd")
+
+[node name="PreviewCameraBG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.98, 0.96, 0.92, 1)
+
+[node name="PreviewHint" type="Label" parent="PreviewCameraBG"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 0.45)
+theme_override_font_sizes/font_size = 15
+text = "[ Area Kamera HP & Objek 3D AR ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 24
+
+[node name="MainVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackCircle" type="PanelContainer" parent="Margin/MainVBox/TopBar"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_circle_white")
+
+[node name="BtnKembali" type="Button" parent="Margin/MainVBox/TopBar/BackCircle"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 22
+text = "←"
+flat = true
+
+[node name="TitleVBox" type="VBoxContainer" parent="Margin/MainVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Margin/MainVBox/TopBar/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 20
+text = "Pindai Artefak AR"
+
+[node name="LblStatusAtas" type="Label" parent="Margin/MainVBox/TopBar/TitleVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.52, 0.48, 1)
+theme_override_font_sizes/font_size = 13
+text = "● Mencari Kartu Marker / QR..."
+
+[node name="BadgeMode" type="PanelContainer" parent="Margin/MainVBox/TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_white")
+
+[node name="Lbl" type="Label" parent="Margin/MainVBox/TopBar/BadgeMode"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 13
+text = "Mode Marker QR"
+
+[node name="InstructionBanner" type="PanelContainer" parent="Margin/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner_espresso")
+
+[node name="Lbl" type="Label" parent="Margin/MainVBox/InstructionBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Arahkan kamera ke kartu Marker / QR artefak untuk memunculkan objek 3D"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ScannerCenter" type="CenterContainer" parent="Margin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScannerFrame" type="Control" parent="Margin/MainVBox/ScannerCenter"]
+custom_minimum_size = Vector2(360, 360)
+layout_mode = 2
+
+[node name="TL_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 6.0
+color = Color(0.349, 0.788, 0.729, 1)
+
+[node name="TL_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+layout_mode = 0
+offset_right = 6.0
+offset_bottom = 48.0
+color = Color(0.349, 0.788, 0.729, 1)
+
+[node name="TR_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_bottom = 6.0
+grow_horizontal = 0
+color = Color(0.349, 0.788, 0.729, 1)
+
+[node name="TR_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -6.0
+offset_bottom = 48.0
+grow_horizontal = 0
+color = Color(0.349, 0.788, 0.729, 1)
+
+[node name="BL_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -6.0
+offset_right = 48.0
+grow_vertical = 0
+color = Color(0.349, 0.788, 0.729, 1)
+
+[node name="BL_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_right = 6.0
+grow_vertical = 0
+color = Color(0.349, 0.788, 0.729, 1)
+
+[node name="BR_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0.349, 0.788, 0.729, 1)
+
+[node name="BR_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0.349, 0.788, 0.729, 1)
+
+[node name="ArtifactCard" type="PanelContainer" parent="Margin/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
+
+[node name="HBox" type="HBoxContainer" parent="Margin/MainVBox/ArtifactCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="IconBox" type="PanelContainer" parent="Margin/MainVBox/ArtifactCard/HBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon_mint")
+
+[node name="Icon" type="TextureRect" parent="Margin/MainVBox/ArtifactCard/HBox/IconBox"]
+layout_mode = 2
+texture = ExtResource("2_ar_d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Txt" type="VBoxContainer" parent="Margin/MainVBox/ArtifactCard/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Sub" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/Txt"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.52, 0.48, 1)
+theme_override_font_sizes/font_size = 12
+text = "ARTEFAK TERPILIH"
+
+[node name="LblArtefakNama" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/Txt"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 17
+text = "Prasasti Ciaruteun (Abad V M)"
+autowrap_mode = 3
+
+[node name="TagKerajaan" type="PanelContainer" parent="Margin/MainVBox/ArtifactCard/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_tag_peach")
+
+[node name="LblArtefakKerajaan" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/TagKerajaan"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tarumanagara"
+
+[node name="ActionRow" type="HBoxContainer" parent="Margin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnAudioBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_btn_beige")
+
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnAudioBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Icon" type="Label" parent="Margin/MainVBox/ActionRow/BtnAudioBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 22
+text = "🔊"
+horizontal_alignment = 1
+
+[node name="LblStatusAudio" type="Label" parent="Margin/MainVBox/ActionRow/BtnAudioBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 14
+text = "Audio Narasi"
+horizontal_alignment = 1
+
+[node name="BtnAudio" type="Button" parent="Margin/MainVBox/ActionRow/BtnAudioBox"]
+layout_mode = 2
+flat = true
+
+[node name="BtnResetBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_btn_coral_soft")
+
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnResetBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Icon" type="Label" parent="Margin/MainVBox/ActionRow/BtnResetBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 22
+text = "↻"
+horizontal_alignment = 1
+
+[node name="Lbl" type="Label" parent="Margin/MainVBox/ActionRow/BtnResetBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
+theme_override_font_sizes/font_size = 14
+text = "Reset Posisi"
+horizontal_alignment = 1
+
+[node name="BtnReset" type="Button" parent="Margin/MainVBox/ActionRow/BtnResetBox"]
+layout_mode = 2
+flat = true
+
+[node name="BtnPilihBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_btn_mint_soft")
+
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnPilihBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Margin/MainVBox/ActionRow/BtnPilihBox/VBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_modul")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="Margin/MainVBox/ActionRow/BtnPilihBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
+theme_override_font_sizes/font_size = 14
+text = "Pilih Artefak"
+horizontal_alignment = 1
+
+[node name="BtnPilih" type="Button" parent="Margin/MainVBox/ActionRow/BtnPilihBox"]
+layout_mode = 2
+flat = true
+
+[node name="LblPetunjukBawah" type="Label" parent="Margin/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
+theme_override_font_sizes/font_size = 13
+text = "Arahkan kamera ke kartu QR untuk memunculkan model 3D"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Margin/MainVBox/TopBar/BackCircle/BtnKembali" to="." method="_on_btn_kembali_pressed"]
+[connection signal="pressed" from="Margin/MainVBox/ActionRow/BtnAudioBox/BtnAudio" to="." method="_on_btn_audio_pressed"]
+[connection signal="pressed" from="Margin/MainVBox/ActionRow/BtnResetBox/BtnReset" to="." method="_on_btn_reset_pressed"]
+[connection signal="pressed" from="Margin/MainVBox/ActionRow/BtnPilihBox/BtnPilih" to="." method="_on_btn_pilih_pressed"]
