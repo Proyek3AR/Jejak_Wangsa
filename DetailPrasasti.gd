@@ -10,7 +10,8 @@ const DATA_PRASASTI := {
 		"terjemahan": "“Ini adalah sepasang telapak kaki yang seperti kaki Dewa Wisnu, ialah telapak kaki Yang Mulia Purnawarman, raja di negeri Taruma, raja yang gagah berani di dunia.”",
 		"penjelasan": "Prasasti batu andesit dari Kerajaan Tarumanagara ini memuat pahatan sepasang telapak kaki Raja Purnawarman yang dilambangkan menyerupai telapak kaki Dewa Wisnu sebagai pelindung rakyat.",
 		"chip1": "Makna telapak kaki?",
-		"chip2": "Siapa Purnawarman?"
+		"chip2": "Siapa Purnawarman?",
+		"model": "res://assets/models/prasasti_ciaruteun.glb"
 	},
 	"kebonkopi": {
 		"nama_pendek": "Prasasti Kebon Kopi I",
@@ -21,7 +22,8 @@ const DATA_PRASASTI := {
 		"terjemahan": "“Di sini tampak tergambar sepasang telapak kaki yang seperti Airawata, gajah penguasa Taruma yang agung dalam kejayaan.”",
 		"penjelasan": "Dikenal juga sebagai Prasasti Tapak Gajah karena memuat pahatan telapak kaki gajah Airawata (kendaraan Dewa Indra), melambangkan kekuatan dan kewibawaan Kerajaan Tarumanagara.",
 		"chip1": "Siapa gajah Airawata?",
-		"chip2": "Kenapa disebut Tapak Gajah?"
+		"chip2": "Kenapa disebut Tapak Gajah?",
+		"model": "res://assets/models/prasasti_kebonkopi.glb"
 	},
 	"tugu": {
 		"nama_pendek": "Prasasti Tugu",
@@ -32,7 +34,8 @@ const DATA_PRASASTI := {
 		"terjemahan": "Menceritakan penggalian Sungai Candrabhaga dan Sungai Gomati sepanjang 6.122 busur (±12 km) dalam 21 hari serta pemberian sedekah 1.000 ekor sapi kepada para brahmana.",
 		"penjelasan": "Prasasti terpanjang Kerajaan Tarumanagara ini membuktikan kemajuan teknologi tata air kuno untuk mencegah banjir musiman sekaligus mengairi lahan pertanian rakyat.",
 		"chip1": "Apa fungsi Sungai Gomati?",
-		"chip2": "Berapa panjang salurannya?"
+		"chip2": "Berapa panjang salurannya?",
+		"model": "res://assets/models/prasasti_tugu.glb"
 	},
 	"cangkuang": {
 		"nama_pendek": "Candi Cangkuang",
@@ -43,13 +46,17 @@ const DATA_PRASASTI := {
 		"terjemahan": "Terdiri dari tiga bagian utama: Kaki (Bhurloka), Tubuh (Bhuvarloka), dan Atap (Svarloka) dengan Arca Dewa Siwa di bilik utama.",
 		"penjelasan": "Satu-satunya candi Hindu yang masih berdiri di Tatar Sunda, terletak harmonis berdampingan dengan makam penyebar Islam Embah Dalem Arief Muhammad dan Kampung Pulo.",
 		"chip1": "Kenapa ada makam Islam?",
-		"chip2": "Arti Bhurloka - Svarloka?"
+		"chip2": "Arti Bhurloka - Svarloka?",
+		"model": "res://assets/models/candi_cangkuang.glb"
 	}
 }
 
 var artefak_aktif := "ciaruteun"
 var posisi_drag := false
 var audio_aktif := false
+var _sedang_memproses_ai := false
+
+var http_ai: HTTPRequest
 
 @onready var model_pivot: Node3D = %ModelPivot
 @onready var lbl_judul: Label = %LblJudul
@@ -70,6 +77,8 @@ var audio_aktif := false
 
 
 func _ready() -> void:
+	_siapkan_http()
+
 	if get_tree().has_meta("situs_aktif"):
 		var kode := str(get_tree().get_meta("situs_aktif"))
 		if DATA_PRASASTI.has(kode):
@@ -85,8 +94,108 @@ func _ready() -> void:
 
 	input_tanya_ai.add_theme_color_override("caret_color", Color(0.29, 0.145, 0.067, 1))
 	input_tanya_ai.caret_blink = true
+	if not input_tanya_ai.text_submitted.is_connected(_on_input_ai_submitted):
+		input_tanya_ai.text_submitted.connect(_on_input_ai_submitted)
 
+	_muat_model_3d(str(info.get("model", "")))
 	_pilih_tab("transliterasi")
+
+
+func _exit_tree() -> void:
+	DisplayServer.tts_stop()
+
+
+func _siapkan_http() -> void:
+	http_ai = HTTPRequest.new()
+	add_child(http_ai)
+	http_ai.request_completed.connect(_on_jawaban_ai_diterima)
+
+
+func _muat_model_3d(path: String) -> void:
+	if model_pivot == null or path.is_empty() or not ResourceLoader.exists(path):
+		return
+
+	var scene_model := load(path) as PackedScene
+	if scene_model == null:
+		return
+
+	for child in model_pivot.get_children():
+		child.queue_free()
+
+	var wadah := Node3D.new()
+	wadah.add_child(scene_model.instantiate())
+	model_pivot.add_child(wadah)
+	_sesuaikan_ukuran_model(wadah, 1.6)
+	_perbaiki_material_model(wadah)
+
+
+func _perbaiki_material_model(node: Node) -> void:
+	var mesh_node := node as MeshInstance3D
+	if mesh_node != null and mesh_node.mesh != null:
+		for i in range(mesh_node.mesh.get_surface_count()):
+			var punya_vertex_color := false
+			var arrays: Array = mesh_node.mesh.surface_get_arrays(i)
+			if arrays.size() > Mesh.ARRAY_COLOR and arrays[Mesh.ARRAY_COLOR] != null:
+				punya_vertex_color = true
+
+			var mat_lama: Material = mesh_node.get_active_material(i)
+			var mat_baru: StandardMaterial3D
+
+			if mat_lama is StandardMaterial3D:
+				mat_baru = mat_lama.duplicate() as StandardMaterial3D
+			else:
+				mat_baru = StandardMaterial3D.new()
+
+			mat_baru.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+			mat_baru.emission_enabled = false
+			mat_baru.metallic = minf(mat_baru.metallic, 0.15)
+			mat_baru.roughness = maxf(mat_baru.roughness, 0.75)
+
+			if mat_baru.albedo_texture != null:
+				mat_baru.albedo_color = Color.WHITE
+			elif punya_vertex_color:
+				mat_baru.vertex_color_use_as_albedo = true
+				mat_baru.albedo_color = Color.WHITE
+			else:
+				mat_baru.albedo_color = Color(0.56, 0.52, 0.47)
+
+			mesh_node.set_surface_override_material(i, mat_baru)
+
+	for child in node.get_children():
+		_perbaiki_material_model(child)
+
+
+func _sesuaikan_ukuran_model(wadah: Node3D, ukuran_target: float) -> void:
+	var aabb := _hitung_aabb_gabungan(wadah, Transform3D.IDENTITY)
+	if aabb.size == Vector3.ZERO:
+		return
+	var max_dim := maxf(aabb.size.x, maxf(aabb.size.y, aabb.size.z))
+	if max_dim <= 0.0:
+		return
+	var skala := ukuran_target / max_dim
+	wadah.scale = Vector3.ONE * skala
+	var pusat := aabb.position + aabb.size * 0.5
+	wadah.position = -pusat * skala
+
+
+func _hitung_aabb_gabungan(node: Node, xform: Transform3D) -> AABB:
+	var hasil := AABB()
+	var punya_mesh := false
+	var current_xform := xform
+	if node is Node3D:
+		current_xform = xform * node.transform
+	if node is MeshInstance3D and node.mesh != null:
+		hasil = current_xform * node.mesh.get_aabb()
+		punya_mesh = true
+	for child in node.get_children():
+		var child_aabb := _hitung_aabb_gabungan(child, current_xform)
+		if child_aabb.size != Vector3.ZERO:
+			if punya_mesh:
+				hasil = hasil.merge(child_aabb)
+			else:
+				hasil = child_aabb
+				punya_mesh = true
+	return hasil
 
 
 func _pilih_tab(nama_tab: String) -> void:
@@ -109,12 +218,31 @@ func _on_btn_penjelasan_pressed() -> void:
 	_pilih_tab("penjelasan")
 
 
+func _cari_suara_tts() -> String:
+	var suara_id := DisplayServer.tts_get_voices_for_language("id")
+	if not suara_id.is_empty():
+		return suara_id[0]
+	var semua_suara := DisplayServer.tts_get_voices()
+	if not semua_suara.is_empty():
+		return str(semua_suara[0].get("id", ""))
+	return ""
+
 func _on_btn_play_audio_pressed() -> void:
 	audio_aktif = not audio_aktif
 	if audio_aktif:
+		var voice_id := _cari_suara_tts()
+		if voice_id.is_empty():
+			audio_aktif = false
+			lbl_audio_sub.text = "Suara TTS tidak tersedia di perangkat ini"
+			return
+		var info: Dictionary = DATA_PRASASTI[artefak_aktif]
+		var teks_narasi := "%s. %s %s" % [info["judul"], info["terjemahan"], info["penjelasan"]]
+		DisplayServer.tts_stop()
+		DisplayServer.tts_speak(teks_narasi, voice_id)
 		btn_play_audio.text = "❚❚"
 		lbl_audio_sub.text = "Sedang memutar narasi..."
 	else:
+		DisplayServer.tts_stop()
 		btn_play_audio.text = "▶"
 		lbl_audio_sub.text = "02:14 • Kajian Epigrafi & Sejarah"
 
@@ -138,9 +266,43 @@ func _kirim_ke_ai(pertanyaan: String) -> void:
 	if pertanyaan.is_empty():
 		lbl_jawaban_ai.text = "Tulis pertanyaanmu dulu ya, atau klik salah satu pertanyaan cepat di atas."
 		return
+
+	if _sedang_memproses_ai:
+		http_ai.cancel_request()
+
 	var nama: String = DATA_PRASASTI[artefak_aktif]["nama_pendek"]
-	# Nanti disambungkan ke HTTPRequest API Gemini Flash (Yasmin) di sini
-	lbl_jawaban_ai.text = "Pertanyaan tentang %s (\"%s\") siap dikirim ke Gemini Flash!" % [nama, pertanyaan]
+	_sedang_memproses_ai = true
+	lbl_jawaban_ai.text = "Sedang menghubungi Pemandu Sejarah AI untuk %s..." % nama
+
+	var url := "%s/api/ai/ask?prasasti=%s&question=%s" % [
+		ApiConfig.BASE_URL,
+		nama.uri_encode(),
+		pertanyaan.uri_encode()
+	]
+	var err := http_ai.request(url)
+	if err != OK:
+		_sedang_memproses_ai = false
+		lbl_jawaban_ai.text = "Gagal mengirim permintaan ke server backend."
+
+
+func _on_jawaban_ai_diterima(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	_sedang_memproses_ai = false
+	if result == HTTPRequest.RESULT_SUCCESS and response_code == 200:
+		var json = JSON.parse_string(body.get_string_from_utf8())
+		if json is Dictionary and json.get("status") == "success":
+			var jawaban: String = str(json.get("answer", "")).replace("**", "").strip_edges()
+			if not jawaban.is_empty():
+				lbl_jawaban_ai.text = jawaban
+				return
+		elif json is Dictionary and json.has("message"):
+			lbl_jawaban_ai.text = "AI gagal menjawab: " + str(json["message"])
+			return
+
+	lbl_jawaban_ai.text = "Tidak dapat terhubung ke server AI. Pastikan server backend aktif dan internet terhubung."
+
+
+func _on_input_ai_submitted(teks: String) -> void:
+	_kirim_ke_ai(teks.strip_edges())
 
 
 func _on_btn_tanya_ai_pressed() -> void:
@@ -160,11 +322,13 @@ func _on_chip_2_pressed() -> void:
 
 
 func _on_btn_buka_ar_pressed() -> void:
+	DisplayServer.tts_stop()
 	get_tree().set_meta("situs_aktif", artefak_aktif)
 	get_tree().change_scene_to_file("res://ARCamera.tscn")
 
 
 func _on_btn_kembali_pressed() -> void:
+	DisplayServer.tts_stop()
 	if ResourceLoader.exists("res://Home.tscn"):
 		get_tree().change_scene_to_file("res://Home.tscn")
 	elif ResourceLoader.exists("res://Home (1).tscn"):

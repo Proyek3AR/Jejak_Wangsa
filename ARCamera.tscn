@@ -1,19 +1,8 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://bm1mqlbwyivqb"]
 
-[ext_resource type="Script" path="res://ARCamera.gd" id="1_ar_gd"]
-[ext_resource type="Texture2D" path="res://assets/icons/icon_ar_dark.png" id="2_ar_d"]
-[ext_resource type="Texture2D" path="res://assets/icons/icon_modul.png" id="3_modul"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_white"]
-bg_color = Color(1, 1, 1, 0.92)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
+[ext_resource type="Script" uid="uid://pka3jkjxje3f" path="res://ARCamera.gd" id="1_ar_gd"]
+[ext_resource type="Texture2D" uid="uid://d37kjm3oad06m" path="res://assets/icons/icon_ar_dark.png" id="2_ar_d"]
+[ext_resource type="Texture2D" uid="uid://bq2nvnrhh1173" path="res://assets/icons/icon_modul.png" id="3_modul"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_circle_white"]
 bg_color = Color(1, 1, 1, 0.92)
@@ -22,18 +11,33 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_white"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 0.92)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner_espresso"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
 bg_color = Color(0.29, 0.145, 0.067, 0.94)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-content_margin_left = 18.0
-content_margin_top = 12.0
-content_margin_right = 18.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_white"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
 bg_color = Color(1, 1, 1, 0.96)
 border_width_left = 1
 border_width_top = 1
@@ -44,67 +48,63 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-content_margin_left = 16.0
-content_margin_top = 14.0
-content_margin_right = 16.0
-content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_mint"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
 bg_color = Color(0.49, 0.96, 0.88, 0.7)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag_peach"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
 bg_color = Color(0.98, 0.49, 0.38, 0.16)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
-content_margin_left = 12.0
-content_margin_top = 5.0
-content_margin_right = 12.0
-content_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_beige"]
+content_margin_left = 10.0
+content_margin_top = 14.0
+content_margin_right = 10.0
+content_margin_bottom = 14.0
 bg_color = Color(0.94, 0.91, 0.86, 0.96)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_coral_soft"]
 content_margin_left = 10.0
 content_margin_top = 14.0
 content_margin_right = 10.0
 content_margin_bottom = 14.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_coral_soft"]
 bg_color = Color(0.98, 0.49, 0.38, 0.25)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_mint_soft"]
 content_margin_left = 10.0
 content_margin_top = 14.0
 content_margin_right = 10.0
 content_margin_bottom = 14.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_mint_soft"]
 bg_color = Color(0.349, 0.788, 0.729, 0.72)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
-content_margin_left = 10.0
-content_margin_top = 14.0
-content_margin_right = 10.0
-content_margin_bottom = 14.0
 
-[node name="ARCamera" type="Control"]
+[node name="ARCamera" type="Control" unique_id=380086699]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,7 +113,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ar_gd")
 
-[node name="PreviewCameraBG" type="ColorRect" parent="."]
+[node name="PreviewCameraBG" type="ColorRect" parent="." unique_id=278034437]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -122,7 +122,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.98, 0.96, 0.92, 1)
 
-[node name="PreviewHint" type="Label" parent="PreviewCameraBG"]
+[node name="PreviewHint" type="Label" parent="PreviewCameraBG" unique_id=1492371342]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -141,7 +141,7 @@ text = "[ Area Kamera HP & Objek 3D AR ]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=437975293]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -153,61 +153,61 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 22
 theme_override_constants/margin_bottom = 24
 
-[node name="MainVBox" type="VBoxContainer" parent="Margin"]
+[node name="MainVBox" type="VBoxContainer" parent="Margin" unique_id=197234344]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="TopBar" type="HBoxContainer" parent="Margin/MainVBox"]
+[node name="TopBar" type="HBoxContainer" parent="Margin/MainVBox" unique_id=1711413077]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BackCircle" type="PanelContainer" parent="Margin/MainVBox/TopBar"]
+[node name="BackCircle" type="PanelContainer" parent="Margin/MainVBox/TopBar" unique_id=1505977308]
 custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_circle_white")
 
-[node name="BtnKembali" type="Button" parent="Margin/MainVBox/TopBar/BackCircle"]
+[node name="BtnKembali" type="Button" parent="Margin/MainVBox/TopBar/BackCircle" unique_id=1064247823]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 22
 text = "←"
 flat = true
 
-[node name="TitleVBox" type="VBoxContainer" parent="Margin/MainVBox/TopBar"]
+[node name="TitleVBox" type="VBoxContainer" parent="Margin/MainVBox/TopBar" unique_id=1038961919]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/separation = 2
 
-[node name="Title" type="Label" parent="Margin/MainVBox/TopBar/TitleVBox"]
+[node name="Title" type="Label" parent="Margin/MainVBox/TopBar/TitleVBox" unique_id=157559778]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 20
 text = "Pindai Artefak AR"
 
-[node name="LblStatusAtas" type="Label" parent="Margin/MainVBox/TopBar/TitleVBox"]
+[node name="LblStatusAtas" type="Label" parent="Margin/MainVBox/TopBar/TitleVBox" unique_id=902425285]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.18, 0.52, 0.48, 1)
 theme_override_font_sizes/font_size = 13
 text = "● Mencari Kartu Marker / QR..."
 
-[node name="BadgeMode" type="PanelContainer" parent="Margin/MainVBox/TopBar"]
+[node name="BadgeMode" type="PanelContainer" parent="Margin/MainVBox/TopBar" unique_id=1148382630]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_badge_white")
 
-[node name="Lbl" type="Label" parent="Margin/MainVBox/TopBar/BadgeMode"]
+[node name="Lbl" type="Label" parent="Margin/MainVBox/TopBar/BadgeMode" unique_id=310950355]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 13
 text = "Mode Marker QR"
 
-[node name="InstructionBanner" type="PanelContainer" parent="Margin/MainVBox"]
+[node name="InstructionBanner" type="PanelContainer" parent="Margin/MainVBox" unique_id=1258485505]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_banner_espresso")
 
-[node name="Lbl" type="Label" parent="Margin/MainVBox/InstructionBanner"]
+[node name="Lbl" type="Label" parent="Margin/MainVBox/InstructionBanner" unique_id=1707798451]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 15
@@ -215,27 +215,27 @@ text = "Arahkan kamera ke kartu Marker / QR artefak untuk memunculkan objek 3D"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ScannerCenter" type="CenterContainer" parent="Margin/MainVBox"]
+[node name="ScannerCenter" type="CenterContainer" parent="Margin/MainVBox" unique_id=1304691180]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ScannerFrame" type="Control" parent="Margin/MainVBox/ScannerCenter"]
+[node name="ScannerFrame" type="Control" parent="Margin/MainVBox/ScannerCenter" unique_id=1280537942]
 custom_minimum_size = Vector2(360, 360)
 layout_mode = 2
 
-[node name="TL_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+[node name="TL_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame" unique_id=1568097592]
 layout_mode = 0
 offset_right = 48.0
 offset_bottom = 6.0
 color = Color(0.349, 0.788, 0.729, 1)
 
-[node name="TL_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+[node name="TL_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame" unique_id=1342184795]
 layout_mode = 0
 offset_right = 6.0
 offset_bottom = 48.0
 color = Color(0.349, 0.788, 0.729, 1)
 
-[node name="TR_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+[node name="TR_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame" unique_id=684743349]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -245,7 +245,7 @@ offset_bottom = 6.0
 grow_horizontal = 0
 color = Color(0.349, 0.788, 0.729, 1)
 
-[node name="TR_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+[node name="TR_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame" unique_id=352886162]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -255,7 +255,7 @@ offset_bottom = 48.0
 grow_horizontal = 0
 color = Color(0.349, 0.788, 0.729, 1)
 
-[node name="BL_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+[node name="BL_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame" unique_id=394494445]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -265,7 +265,7 @@ offset_right = 48.0
 grow_vertical = 0
 color = Color(0.349, 0.788, 0.729, 1)
 
-[node name="BL_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+[node name="BL_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame" unique_id=1938426103]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -275,7 +275,7 @@ offset_right = 6.0
 grow_vertical = 0
 color = Color(0.349, 0.788, 0.729, 1)
 
-[node name="BR_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+[node name="BR_H" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame" unique_id=1044670638]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -288,7 +288,7 @@ grow_horizontal = 0
 grow_vertical = 0
 color = Color(0.349, 0.788, 0.729, 1)
 
-[node name="BR_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame"]
+[node name="BR_V" type="ColorRect" parent="Margin/MainVBox/ScannerCenter/ScannerFrame" unique_id=1594406194]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -301,39 +301,39 @@ grow_horizontal = 0
 grow_vertical = 0
 color = Color(0.349, 0.788, 0.729, 1)
 
-[node name="ArtifactCard" type="PanelContainer" parent="Margin/MainVBox"]
+[node name="ArtifactCard" type="PanelContainer" parent="Margin/MainVBox" unique_id=1001131972]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
 
-[node name="HBox" type="HBoxContainer" parent="Margin/MainVBox/ArtifactCard"]
+[node name="HBox" type="HBoxContainer" parent="Margin/MainVBox/ArtifactCard" unique_id=1622472225]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="IconBox" type="PanelContainer" parent="Margin/MainVBox/ArtifactCard/HBox"]
+[node name="IconBox" type="PanelContainer" parent="Margin/MainVBox/ArtifactCard/HBox" unique_id=22109379]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_icon_mint")
 
-[node name="Icon" type="TextureRect" parent="Margin/MainVBox/ArtifactCard/HBox/IconBox"]
+[node name="Icon" type="TextureRect" parent="Margin/MainVBox/ArtifactCard/HBox/IconBox" unique_id=1164349531]
 layout_mode = 2
 texture = ExtResource("2_ar_d")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Txt" type="VBoxContainer" parent="Margin/MainVBox/ArtifactCard/HBox"]
+[node name="Txt" type="VBoxContainer" parent="Margin/MainVBox/ArtifactCard/HBox" unique_id=1330996845]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/separation = 2
 
-[node name="Sub" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/Txt"]
+[node name="Sub" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/Txt" unique_id=586587490]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.18, 0.52, 0.48, 1)
 theme_override_font_sizes/font_size = 12
 text = "ARTEFAK TERPILIH"
 
-[node name="LblArtefakNama" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/Txt"]
+[node name="LblArtefakNama" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/Txt" unique_id=71649426]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
@@ -341,41 +341,41 @@ theme_override_font_sizes/font_size = 17
 text = "Prasasti Ciaruteun (Abad V M)"
 autowrap_mode = 3
 
-[node name="TagKerajaan" type="PanelContainer" parent="Margin/MainVBox/ArtifactCard/HBox"]
+[node name="TagKerajaan" type="PanelContainer" parent="Margin/MainVBox/ArtifactCard/HBox" unique_id=133166619]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_tag_peach")
 
-[node name="LblArtefakKerajaan" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/TagKerajaan"]
+[node name="LblArtefakKerajaan" type="Label" parent="Margin/MainVBox/ArtifactCard/HBox/TagKerajaan" unique_id=297015179]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.22, 0.12, 1)
 theme_override_font_sizes/font_size = 12
 text = "Tarumanagara"
 
-[node name="ActionRow" type="HBoxContainer" parent="Margin/MainVBox"]
+[node name="ActionRow" type="HBoxContainer" parent="Margin/MainVBox" unique_id=50619238]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BtnAudioBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow"]
+[node name="BtnAudioBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow" unique_id=860461801]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_btn_beige")
 
-[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnAudioBox"]
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnAudioBox" unique_id=539912833]
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Icon" type="Label" parent="Margin/MainVBox/ActionRow/BtnAudioBox/VBox"]
+[node name="Icon" type="Label" parent="Margin/MainVBox/ActionRow/BtnAudioBox/VBox" unique_id=1989780452]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 22
 text = "🔊"
 horizontal_alignment = 1
 
-[node name="LblStatusAudio" type="Label" parent="Margin/MainVBox/ActionRow/BtnAudioBox/VBox"]
+[node name="LblStatusAudio" type="Label" parent="Margin/MainVBox/ActionRow/BtnAudioBox/VBox" unique_id=350478471]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
@@ -383,51 +383,51 @@ theme_override_font_sizes/font_size = 14
 text = "Audio Narasi"
 horizontal_alignment = 1
 
-[node name="BtnAudio" type="Button" parent="Margin/MainVBox/ActionRow/BtnAudioBox"]
+[node name="BtnAudio" type="Button" parent="Margin/MainVBox/ActionRow/BtnAudioBox" unique_id=1598700709]
 layout_mode = 2
 flat = true
 
-[node name="BtnResetBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow"]
+[node name="BtnResetBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow" unique_id=1219860151]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_btn_coral_soft")
 
-[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnResetBox"]
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnResetBox" unique_id=835764175]
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Icon" type="Label" parent="Margin/MainVBox/ActionRow/BtnResetBox/VBox"]
+[node name="Icon" type="Label" parent="Margin/MainVBox/ActionRow/BtnResetBox/VBox" unique_id=1451834419]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 22
 text = "↻"
 horizontal_alignment = 1
 
-[node name="Lbl" type="Label" parent="Margin/MainVBox/ActionRow/BtnResetBox/VBox"]
+[node name="Lbl" type="Label" parent="Margin/MainVBox/ActionRow/BtnResetBox/VBox" unique_id=1265310702]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 14
 text = "Reset Posisi"
 horizontal_alignment = 1
 
-[node name="BtnReset" type="Button" parent="Margin/MainVBox/ActionRow/BtnResetBox"]
+[node name="BtnReset" type="Button" parent="Margin/MainVBox/ActionRow/BtnResetBox" unique_id=1599844408]
 layout_mode = 2
 flat = true
 
-[node name="BtnPilihBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow"]
+[node name="BtnPilihBox" type="PanelContainer" parent="Margin/MainVBox/ActionRow" unique_id=479818906]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_btn_mint_soft")
 
-[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnPilihBox"]
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ActionRow/BtnPilihBox" unique_id=846321772]
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Margin/MainVBox/ActionRow/BtnPilihBox/VBox"]
+[node name="Icon" type="TextureRect" parent="Margin/MainVBox/ActionRow/BtnPilihBox/VBox" unique_id=21608197]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -435,18 +435,18 @@ texture = ExtResource("3_modul")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Lbl" type="Label" parent="Margin/MainVBox/ActionRow/BtnPilihBox/VBox"]
+[node name="Lbl" type="Label" parent="Margin/MainVBox/ActionRow/BtnPilihBox/VBox" unique_id=2080367766]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 14
 text = "Pilih Artefak"
 horizontal_alignment = 1
 
-[node name="BtnPilih" type="Button" parent="Margin/MainVBox/ActionRow/BtnPilihBox"]
+[node name="BtnPilih" type="Button" parent="Margin/MainVBox/ActionRow/BtnPilihBox" unique_id=1569417636]
 layout_mode = 2
 flat = true
 
-[node name="LblPetunjukBawah" type="Label" parent="Margin/MainVBox"]
+[node name="LblPetunjukBawah" type="Label" parent="Margin/MainVBox" unique_id=1300331395]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)

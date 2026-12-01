@@ -1,7 +1,10 @@
 extends Control
 
-# Data soal sementara untuk uji coba tampilan (nanti disambungkan ke API Yasmin)
-var daftar_soal := [
+const JUMLAH_SOAL_KUIS := 10
+const MAP_JAWABAN := {"A": 0, "B": 1, "C": 2, "D": 3}
+
+# Soal cadangan jika server backend sedang tidak aktif
+var daftar_soal_cadangan := [
 	{
 		"topik": "Kerajaan Tarumanagara & Candi Cangkuang",
 		"pertanyaan": "Candi Cangkuang merupakan peninggalan bersejarah yang unik di Jawa Barat karena memadukan unsur kebudayaan Hindu dan Islam. Di pulau manakah candi ini berada?",
@@ -37,10 +40,16 @@ var daftar_soal := [
 	}
 ]
 
+var daftar_soal: Array = []
 var indeks_soal := 0
 var skor := 0
 var jumlah_benar := 0
 var pilihan_aktif := -1
+var _sedang_memuat := true
+var _nama_dikirim := ""
+
+var http_soal: HTTPRequest
+var http_kirim: HTTPRequest
 
 var style_card_normal: StyleBoxFlat
 var style_card_active: StyleBoxFlat
@@ -73,10 +82,75 @@ var style_badge_active: StyleBoxFlat
 
 func _ready() -> void:
 	_siapkan_style()
+	_siapkan_http()
 	result_panel.visible = false
-	_tampilkan_soal()
 	input_nama.add_theme_color_override("caret_color", Color(0.29, 0.145, 0.067, 1))
 	input_nama.caret_blink = true
+	_muat_soal_dari_api()
+
+
+func _siapkan_http() -> void:
+	http_soal = HTTPRequest.new()
+	add_child(http_soal)
+	http_soal.request_completed.connect(_on_soal_diterima)
+
+	http_kirim = HTTPRequest.new()
+	add_child(http_kirim)
+	http_kirim.request_completed.connect(_on_nilai_terkirim)
+
+
+func _muat_soal_dari_api() -> void:
+	_sedang_memuat = true
+	btn_selanjutnya.disabled = true
+	lbl_topik.text = "Topik: Memuat..."
+	lbl_pertanyaan.text = "Sedang mengambil soal acak dari server Jejak Wangsa..."
+	for i in range(4):
+		teks_opsi[i].text = "..."
+	_perbarui_tampilan_opsi()
+
+	var url := "%s/api/quiz/random?limit=%d" % [ApiConfig.BASE_URL, JUMLAH_SOAL_KUIS]
+	var err := http_soal.request(url)
+	if err != OK:
+		_gunakan_soal_cadangan()
+
+
+func _on_soal_diterima(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result == HTTPRequest.RESULT_SUCCESS and response_code == 200:
+		var json = JSON.parse_string(body.get_string_from_utf8())
+		if json is Dictionary and json.get("status") == "success" and json.get("data") is Array and json["data"].size() > 0:
+			daftar_soal.clear()
+			for item in json["data"]:
+				var kunci: String = str(item.get("correct_answer", "A")).strip_edges().to_upper()
+				daftar_soal.append({
+					"topik": str(item.get("category", "Sejarah Jawa Barat")),
+					"pertanyaan": str(item.get("question_text", "")),
+					"pilihan": [
+						str(item.get("option_a", "")),
+						str(item.get("option_b", "")),
+						str(item.get("option_c", "")),
+						str(item.get("option_d", ""))
+					],
+					"jawaban_benar": MAP_JAWABAN.get(kunci, 0)
+				})
+			_mulai_kuis()
+			return
+
+	push_warning("Gagal mengambil soal dari server, menggunakan soal cadangan.")
+	_gunakan_soal_cadangan()
+
+
+func _gunakan_soal_cadangan() -> void:
+	daftar_soal = daftar_soal_cadangan.duplicate(true)
+	daftar_soal.shuffle()
+	_mulai_kuis()
+
+
+func _mulai_kuis() -> void:
+	_sedang_memuat = false
+	indeks_soal = 0
+	skor = 0
+	jumlah_benar = 0
+	_tampilkan_soal()
 
 
 func _siapkan_style() -> void:
@@ -144,6 +218,8 @@ func _perbarui_tampilan_opsi() -> void:
 
 
 func _pilih_jawaban(indeks: int) -> void:
+	if _sedang_memuat:
+		return
 	pilihan_aktif = indeks
 	btn_selanjutnya.disabled = false
 	_perbarui_tampilan_opsi()
@@ -166,7 +242,7 @@ func _on_btn_d_pressed() -> void:
 
 
 func _on_btn_selanjutnya_pressed() -> void:
-	if pilihan_aktif == -1:
+	if _sedang_memuat or pilihan_aktif == -1:
 		return
 
 	var soal: Dictionary = daftar_soal[indeks_soal]
@@ -201,12 +277,45 @@ func _on_btn_kirim_nilai_pressed() -> void:
 	if nama.is_empty():
 		lbl_status_kirim.text = "Isi nama kamu dulu ya sebelum mengirim nilai."
 		return
-	# Nanti disambungkan ke HTTPRequest API Yasmin di sini
-	$MainVBox/ResultPanel/ResultCard/RVBox/LblInstruksiNama.visible = false
-	input_nama.visible = false
-	btn_kirim_nilai.visible = false
-	lbl_status_kirim.add_theme_font_size_override("font_size", 16)
-	lbl_status_kirim.text = "✓ Nilai atas nama '%s' (%d / 100) berhasil tercatat di rekap guru!" % [nama, skor]
+
+	_nama_dikirim = nama
+	btn_kirim_nilai.disabled = true
+	lbl_status_kirim.text = "Mengirim nilai ke server guru..."
+
+	var payload := {
+		"student_name": nama,
+		"student_class": "X Fase E",
+		"score": skor,
+		"total_questions": daftar_soal.size()
+	}
+	var headers := ["Content-Type: application/json"]
+	var err := http_kirim.request(
+		ApiConfig.BASE_URL + "/api/quiz/submit",
+		headers,
+		HTTPClient.METHOD_POST,
+		JSON.stringify(payload)
+	)
+	if err != OK:
+		btn_kirim_nilai.disabled = false
+		lbl_status_kirim.text = "Gagal terhubung ke server backend."
+
+
+func _on_nilai_terkirim(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result == HTTPRequest.RESULT_SUCCESS and response_code == 200:
+		var json = JSON.parse_string(body.get_string_from_utf8())
+		if json is Dictionary and json.get("status") == "success":
+			var lbl_instruksi := get_node_or_null("MainVBox/ResultPanel/ResultCard/RVBox/LblInstruksiNama")
+			if lbl_instruksi:
+				lbl_instruksi.visible = false
+			input_nama.visible = false
+			btn_kirim_nilai.visible = false
+			lbl_status_kirim.add_theme_font_size_override("font_size", 16)
+			lbl_status_kirim.text = "✓ Nilai atas nama '%s' (%d / 100) berhasil tercatat di rekap guru!" % [_nama_dikirim, skor]
+			return
+
+	btn_kirim_nilai.disabled = false
+	lbl_status_kirim.text = "Gagal mengirim nilai. Pastikan server backend aktif lalu coba lagi."
+
 
 func _on_btn_kembali_pressed() -> void:
 	if ResourceLoader.exists("res://Home.tscn"):

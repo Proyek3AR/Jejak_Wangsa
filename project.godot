@@ -15,9 +15,14 @@ run/main_scene="res://Home (1).tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://006g7eqehey"
 
+[audio]
+
+general/text_to_speech=true
+
 [autoload]
 
 UiAnim="*uid://b4yujl1nh8ja5"
+ApiConfig="*uid://bfseyfmlhy0ya"
 
 [display]
 

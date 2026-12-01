@@ -1,53 +1,53 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene format=3 uid="uid://d3mkpoe8ofwv2"]
 
-[ext_resource type="Script" path="res://Kuis.gd" id="1_kuis_gd"]
+[ext_resource type="Script" uid="uid://bcpidiuu065em" path="res://Kuis.gd" id="1_kuis_gd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
-bg_color = Color(0.992, 0.965, 0.925, 1)
-border_width_bottom = 1
-border_color = Color(0.92, 0.89, 0.84, 1)
 content_margin_left = 18.0
 content_margin_top = 14.0
 content_margin_right = 18.0
 content_margin_bottom = 14.0
+bg_color = Color(0.992, 0.965, 0.925, 1)
+border_width_bottom = 1
+border_color = Color(0.92, 0.89, 0.84, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_white"]
+content_margin_left = 22.0
+content_margin_top = 22.0
+content_margin_right = 22.0
+content_margin_bottom = 22.0
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.93, 0.90, 0.85, 1)
+border_color = Color(0.93, 0.9, 0.85, 1)
 corner_radius_top_left = 22
 corner_radius_top_right = 22
 corner_radius_bottom_right = 22
 corner_radius_bottom_left = 22
-content_margin_left = 22.0
-content_margin_top = 22.0
-content_margin_right = 22.0
-content_margin_bottom = 22.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_peach"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
 bg_color = Color(0.98, 0.49, 0.38, 0.16)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_mint"]
 content_margin_left = 14.0
 content_margin_top = 7.0
 content_margin_right = 14.0
 content_margin_bottom = 7.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_mint"]
 bg_color = Color(0.49, 0.96, 0.88, 0.75)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
-content_margin_left = 14.0
-content_margin_top = 7.0
-content_margin_right = 14.0
-content_margin_bottom = 7.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prog_bg"]
 bg_color = Color(0.94, 0.91, 0.86, 1)
@@ -64,6 +64,10 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opsi_card"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 2
 border_width_top = 2
@@ -74,53 +78,33 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_circle"]
-bg_color = Color(0.96, 0.94, 0.90, 1)
+bg_color = Color(0.96, 0.94, 0.9, 1)
 corner_radius_top_left = 22
 corner_radius_top_right = 22
 corner_radius_bottom_right = 22
 corner_radius_bottom_left = 22
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_bar"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.992, 0.965, 0.925, 1)
+border_width_top = 1
+border_color = Color(0.92, 0.89, 0.84, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_coral"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
 bg_color = Color(0.98, 0.49, 0.38, 1)
 corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-content_margin_left = 18.0
-content_margin_top = 16.0
-content_margin_right = 18.0
-content_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_outline"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.92, 0.89, 0.84, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
-content_margin_left = 18.0
-content_margin_top = 16.0
-content_margin_right = 18.0
-content_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_bar"]
-bg_color = Color(0.992, 0.965, 0.925, 1)
-border_width_top = 1
-border_color = Color(0.92, 0.89, 0.84, 1)
-content_margin_left = 22.0
-content_margin_top = 14.0
-content_margin_right = 22.0
-content_margin_bottom = 18.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_res_badge"]
 bg_color = Color(0.541, 0.561, 0.973, 1)
@@ -130,6 +114,10 @@ corner_radius_bottom_right = 40
 corner_radius_bottom_left = 40
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_score_box"]
+content_margin_left = 20.0
+content_margin_top = 22.0
+content_margin_right = 20.0
+content_margin_bottom = 22.0
 bg_color = Color(0.91, 0.969, 0.957, 1)
 border_width_left = 1
 border_width_top = 1
@@ -140,12 +128,12 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-content_margin_left = 20.0
-content_margin_top = 22.0
-content_margin_right = 20.0
-content_margin_bottom = 22.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_light"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
 bg_color = Color(0.985, 0.975, 0.955, 1)
 border_width_left = 2
 border_width_top = 2
@@ -156,12 +144,24 @@ corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
 
-[node name="Kuis" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_outline"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.89, 0.84, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="Kuis" type="Control" unique_id=720229042]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -170,7 +170,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kuis_gd")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=79621941]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -179,7 +179,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.992, 0.965, 0.925, 1)
 
-[node name="MainVBox" type="VBoxContainer" parent="."]
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=1880666399]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -188,15 +188,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="TopBar" type="PanelContainer" parent="MainVBox"]
+[node name="TopBar" type="PanelContainer" parent="MainVBox" unique_id=589325172]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
 
-[node name="HBox" type="HBoxContainer" parent="MainVBox/TopBar"]
+[node name="HBox" type="HBoxContainer" parent="MainVBox/TopBar" unique_id=867160066]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BtnKembali" type="Button" parent="MainVBox/TopBar/HBox"]
+[node name="BtnKembali" type="Button" parent="MainVBox/TopBar/HBox" unique_id=114463349]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
@@ -204,19 +204,19 @@ theme_override_font_sizes/font_size = 24
 text = "←"
 flat = true
 
-[node name="Title" type="Label" parent="MainVBox/TopBar/HBox"]
+[node name="Title" type="Label" parent="MainVBox/TopBar/HBox" unique_id=1748338739]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 22
 text = "Kuis Evaluasi"
 
-[node name="QuizScroll" type="ScrollContainer" parent="MainVBox"]
+[node name="QuizScroll" type="ScrollContainer" parent="MainVBox" unique_id=650658197]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Margin" type="MarginContainer" parent="MainVBox/QuizScroll"]
+[node name="Margin" type="MarginContainer" parent="MainVBox/QuizScroll" unique_id=1237396855]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -225,70 +225,70 @@ theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 22
 theme_override_constants/margin_bottom = 18
 
-[node name="VBox" type="VBoxContainer" parent="MainVBox/QuizScroll/Margin"]
+[node name="VBox" type="VBoxContainer" parent="MainVBox/QuizScroll/Margin" unique_id=728922807]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 18
 
-[node name="ProgressCard" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox"]
+[node name="ProgressCard" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox" unique_id=862119640]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
 
-[node name="PVBox" type="VBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard"]
+[node name="PVBox" type="VBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard" unique_id=1485232680]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TopRow" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox"]
+[node name="TopRow" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox" unique_id=470305165]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="PillSoal" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow"]
+[node name="PillSoal" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow" unique_id=903699468]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill_peach")
 
-[node name="LblSoalKe" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow/PillSoal"]
+[node name="LblSoalKe" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow/PillSoal" unique_id=193416295]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 15
 text = "Soal 1/10"
 
-[node name="SubLbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow"]
+[node name="SubLbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow" unique_id=1889009669]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 0.85)
 theme_override_font_sizes/font_size = 13
 text = "Koleksi Situs Budaya"
 
-[node name="PillSkor" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow"]
+[node name="PillSkor" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow" unique_id=314545769]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill_mint")
 
-[node name="LblSkor" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow/PillSkor"]
+[node name="LblSkor" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/TopRow/PillSkor" unique_id=1498720906]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 15
 text = "Skor: 0"
 
-[node name="BarRow" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox"]
+[node name="BarRow" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox" unique_id=2018207833]
 layout_mode = 2
 
-[node name="LblProg" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/BarRow"]
+[node name="LblProg" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/BarRow" unique_id=922483802]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 13
 text = "Progres Evaluasi"
 
-[node name="LblPersen" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/BarRow"]
+[node name="LblPersen" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox/BarRow" unique_id=111249523]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 13
 text = "10%"
 
-[node name="ProgressBar" type="ProgressBar" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox"]
+[node name="ProgressBar" type="ProgressBar" parent="MainVBox/QuizScroll/Margin/VBox/ProgressCard/PVBox" unique_id=1505351375]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
@@ -297,29 +297,29 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_prog_fill")
 value = 10.0
 show_percentage = false
 
-[node name="QuestionCard" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox"]
+[node name="QuestionCard" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox" unique_id=1368191678]
 custom_minimum_size = Vector2(0, 320)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
 
-[node name="QVBox" type="VBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/QuestionCard"]
+[node name="QVBox" type="VBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/QuestionCard" unique_id=1344499619]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="TopicPill" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/QuestionCard/QVBox"]
+[node name="TopicPill" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/QuestionCard/QVBox" unique_id=595952902]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill_peach")
 
-[node name="LblTopik" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/QuestionCard/QVBox/TopicPill"]
+[node name="LblTopik" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/QuestionCard/QVBox/TopicPill" unique_id=730901513]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 14
 text = "Topik: Kerajaan Tarumanagara"
 
-[node name="LblPertanyaan" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/QuestionCard/QVBox"]
+[node name="LblPertanyaan" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/QuestionCard/QVBox" unique_id=582813791]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -329,28 +329,28 @@ text = "Pertanyaan kuis akan tampil di sini..."
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="OptionsVBox" type="VBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox"]
+[node name="OptionsVBox" type="VBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox" unique_id=1198449100]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="CardA" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox"]
+[node name="CardA" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox" unique_id=1412409501]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_opsi_card")
 
-[node name="HBox" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA"]
+[node name="HBox" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA" unique_id=2123525501]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="BadgeA" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA/HBox"]
+[node name="BadgeA" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA/HBox" unique_id=534122698]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_badge_circle")
 
-[node name="Lbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA/HBox/BadgeA"]
+[node name="Lbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA/HBox/BadgeA" unique_id=200723179]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 18
@@ -358,46 +358,44 @@ text = "A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TxtA" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA/HBox"]
+[node name="TxtA" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA/HBox" unique_id=355011869]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 16
 text = "Pilihan A"
 autowrap_mode = 3
 
-[node name="RadioA" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA/HBox"]
+[node name="RadioA" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA/HBox" unique_id=91681749]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.65, 0.58, 0.52, 1)
 theme_override_font_sizes/font_size = 20
 text = "○"
 
-[node name="BtnA" type="Button" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA"]
+[node name="BtnA" type="Button" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardA" unique_id=189528958]
 layout_mode = 2
 flat = true
 
-[node name="CardB" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox"]
+[node name="CardB" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox" unique_id=884175230]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_opsi_card")
 
-[node name="HBox" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB"]
+[node name="HBox" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB" unique_id=547904089]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="BadgeB" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB/HBox"]
+[node name="BadgeB" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB/HBox" unique_id=694086404]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_badge_circle")
 
-[node name="Lbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB/HBox/BadgeB"]
+[node name="Lbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB/HBox/BadgeB" unique_id=2141739292]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 18
@@ -405,46 +403,44 @@ text = "B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TxtB" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB/HBox"]
+[node name="TxtB" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB/HBox" unique_id=1808187083]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 16
 text = "Pilihan B"
 autowrap_mode = 3
 
-[node name="RadioB" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB/HBox"]
+[node name="RadioB" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB/HBox" unique_id=330237024]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.65, 0.58, 0.52, 1)
 theme_override_font_sizes/font_size = 20
 text = "○"
 
-[node name="BtnB" type="Button" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB"]
+[node name="BtnB" type="Button" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardB" unique_id=1569124499]
 layout_mode = 2
 flat = true
 
-[node name="CardC" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox"]
+[node name="CardC" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox" unique_id=452830333]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_opsi_card")
 
-[node name="HBox" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC"]
+[node name="HBox" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC" unique_id=1612786343]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="BadgeC" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC/HBox"]
+[node name="BadgeC" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC/HBox" unique_id=1302546143]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_badge_circle")
 
-[node name="Lbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC/HBox/BadgeC"]
+[node name="Lbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC/HBox/BadgeC" unique_id=482131551]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 18
@@ -452,46 +448,44 @@ text = "C"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TxtC" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC/HBox"]
+[node name="TxtC" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC/HBox" unique_id=447154685]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 16
 text = "Pilihan C"
 autowrap_mode = 3
 
-[node name="RadioC" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC/HBox"]
+[node name="RadioC" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC/HBox" unique_id=1249338605]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.65, 0.58, 0.52, 1)
 theme_override_font_sizes/font_size = 20
 text = "○"
 
-[node name="BtnC" type="Button" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC"]
+[node name="BtnC" type="Button" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardC" unique_id=1865588274]
 layout_mode = 2
 flat = true
 
-[node name="CardD" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox"]
+[node name="CardD" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox" unique_id=871532139]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_opsi_card")
 
-[node name="HBox" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD"]
+[node name="HBox" type="HBoxContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD" unique_id=1688269243]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="BadgeD" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD/HBox"]
+[node name="BadgeD" type="PanelContainer" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD/HBox" unique_id=1291306518]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_badge_circle")
 
-[node name="Lbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD/HBox/BadgeD"]
+[node name="Lbl" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD/HBox/BadgeD" unique_id=464749828]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 18
@@ -499,65 +493,63 @@ text = "D"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TxtD" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD/HBox"]
+[node name="TxtD" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD/HBox" unique_id=562656716]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 16
 text = "Pilihan D"
 autowrap_mode = 3
 
-[node name="RadioD" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD/HBox"]
+[node name="RadioD" type="Label" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD/HBox" unique_id=726992225]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.65, 0.58, 0.52, 1)
 theme_override_font_sizes/font_size = 20
 text = "○"
 
-[node name="BtnD" type="Button" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD"]
+[node name="BtnD" type="Button" parent="MainVBox/QuizScroll/Margin/VBox/OptionsVBox/CardD" unique_id=1953069804]
 layout_mode = 2
 flat = true
 
-[node name="BottomActions" type="PanelContainer" parent="MainVBox"]
+[node name="BottomActions" type="PanelContainer" parent="MainVBox" unique_id=161289933]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bottom_bar")
 
-[node name="BtnSelanjutnya" type="Button" parent="MainVBox/BottomActions"]
+[node name="BtnSelanjutnya" type="Button" parent="MainVBox/BottomActions" unique_id=713823806]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_coral")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_coral")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_coral")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_coral")
 text = "Selanjutnya →"
 
-[node name="ResultPanel" type="CenterContainer" parent="MainVBox"]
+[node name="ResultPanel" type="CenterContainer" parent="MainVBox" unique_id=907127585]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ResultCard" type="PanelContainer" parent="MainVBox/ResultPanel"]
+[node name="ResultCard" type="PanelContainer" parent="MainVBox/ResultPanel" unique_id=2075587784]
 custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
 
-[node name="RVBox" type="VBoxContainer" parent="MainVBox/ResultPanel/ResultCard"]
+[node name="RVBox" type="VBoxContainer" parent="MainVBox/ResultPanel/ResultCard" unique_id=523698508]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="TrophyCircle" type="PanelContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox"]
+[node name="TrophyCircle" type="PanelContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox" unique_id=733039329]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_res_badge")
 
-[node name="Star" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/TrophyCircle"]
+[node name="Star" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/TrophyCircle" unique_id=199146428]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 38
@@ -565,60 +557,60 @@ text = "★"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LblSelesai" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox"]
+[node name="LblSelesai" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox" unique_id=1815819889]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 28
 text = "Evaluasi Selesai!"
 horizontal_alignment = 1
 
-[node name="ScoreHighlight" type="PanelContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox"]
+[node name="ScoreHighlight" type="PanelContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox" unique_id=1556362185]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_score_box")
 
-[node name="SVBox" type="VBoxContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight"]
+[node name="SVBox" type="VBoxContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight" unique_id=1696369603]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="LblCap" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox"]
+[node name="LblCap" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox" unique_id=596295585]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.09, 0.45, 0.41, 1)
 theme_override_font_sizes/font_size = 13
 text = "SKOR AKHIR KAMU"
 horizontal_alignment = 1
 
-[node name="ScoreRow" type="HBoxContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox"]
+[node name="ScoreRow" type="HBoxContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox" unique_id=512276120]
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="LblSkorAkhir" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox/ScoreRow"]
+[node name="LblSkorAkhir" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox/ScoreRow" unique_id=1487599436]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 48
 text = "100"
 
-[node name="LblMax" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox/ScoreRow"]
+[node name="LblMax" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox/ScoreRow" unique_id=729253867]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_colors/font_color = Color(0.18, 0.52, 0.48, 0.8)
 theme_override_font_sizes/font_size = 20
 text = "/ 100"
 
-[node name="PillBenar" type="PanelContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox"]
+[node name="PillBenar" type="PanelContainer" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox" unique_id=1769450391]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill_mint")
 
-[node name="LblRincianBenar" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox/PillBenar"]
+[node name="LblRincianBenar" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox/PillBenar" unique_id=596779514]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 14
 text = "Benar 3 dari 3 Soal"
 
-[node name="LblPredikat" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox"]
+[node name="LblPredikat" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox/ScoreHighlight/SVBox" unique_id=830015952]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 0.9)
@@ -627,13 +619,13 @@ text = "Luar biasa!"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="LblInstruksiNama" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox"]
+[node name="LblInstruksiNama" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox" unique_id=867156329]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 15
 text = "Nama Lengkap Siswa (untuk dicatat ke guru):"
 
-[node name="InputNama" type="LineEdit" parent="MainVBox/ResultPanel/ResultCard/RVBox"]
+[node name="InputNama" type="LineEdit" parent="MainVBox/ResultPanel/ResultCard/RVBox" unique_id=1263198844]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
@@ -644,17 +636,17 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_input_light")
 theme_override_styles/focus = SubResource("StyleBoxFlat_input_light")
 placeholder_text = "Contoh: Siti Aisyah"
 
-[node name="BtnKirimNilai" type="Button" parent="MainVBox/ResultPanel/ResultCard/RVBox"]
+[node name="BtnKirimNilai" type="Button" parent="MainVBox/ResultPanel/ResultCard/RVBox" unique_id=112314377]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_coral")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_coral")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_coral")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_coral")
 text = "Kirim Nilai ke Guru"
 
-[node name="LblStatusKirim" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox"]
+[node name="LblStatusKirim" type="Label" parent="MainVBox/ResultPanel/ResultCard/RVBox" unique_id=10589439]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.18, 0.52, 0.48, 1)
@@ -662,13 +654,13 @@ theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="BtnKembaliHome" type="Button" parent="MainVBox/ResultPanel/ResultCard/RVBox"]
+[node name="BtnKembaliHome" type="Button" parent="MainVBox/ResultPanel/ResultCard/RVBox" unique_id=1418117256]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_outline")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_outline")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_outline")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_outline")
 text = "Kembali ke Home"
 
 [connection signal="pressed" from="MainVBox/TopBar/HBox/BtnKembali" to="." method="_on_btn_kembali_pressed"]
