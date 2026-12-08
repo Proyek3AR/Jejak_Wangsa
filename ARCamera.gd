@@ -53,21 +53,23 @@ func _ready() -> void:
 	_siapkan_layer_ar()
 	_pasang_tombol_mode_qr()
 	ar_pivot.position = Vector3(0, 0.25, 0)
-	_aktifkan_kamera_perangkat()
 
+	# Hapus sisa metadata situs_aktif agar tidak memaksa masuk Mode Tanpa Marker
 	if get_tree().has_meta("situs_aktif"):
-		var kode := str(get_tree().get_meta("situs_aktif"))
-		for i in range(DAFTAR_ARTEFAK.size()):
-			if DAFTAR_ARTEFAK[i]["kode"] == kode:
-				indeks_artefak = i
-				break
+		get_tree().remove_meta("situs_aktif")
 
-	_perbarui_info_artefak()
-	# Jika datang dari layar Detail Artefak, langsung tampilkan pratinjau AR
-	if get_tree().has_meta("situs_aktif"):
-		proses_hasil_qr(DAFTAR_ARTEFAK[indeks_artefak]["kode"])
-	else:
-		_mode_mencari_marker()
+	# Langsung siapkan halaman standby dan otomatis buka scanner marker WebAR
+	_mode_mencari_marker()
+	call_deferred("_buka_scanner_marker")
+
+
+func _notification(what: int) -> void:
+	# Aktifkan lagi kamera Godot hanya saat pengguna kembali dari browser ke aplikasi
+	if what == NOTIFICATION_APPLICATION_RESUMED:
+		if camera_feed == null:
+			_aktifkan_kamera_perangkat()
+		else:
+			camera_feed.set_active(true)
 
 
 func _exit_tree() -> void:
@@ -212,6 +214,7 @@ func proses_hasil_qr(teks_qr: String) -> void:
 			indeks_artefak = i
 			marker_terdeteksi = true
 			_perbarui_info_artefak()
+			_atur_tampil_kartu(true)
 			_tampilkan_model_ar(DAFTAR_ARTEFAK[i])
 			lbl_status_atas.text = "Marker Terdeteksi ✓"
 			lbl_petunjuk_bawah.text = "Geser layar untuk memutar model 3D " + DAFTAR_ARTEFAK[i]["nama"]
@@ -225,8 +228,11 @@ func _mode_mencari_marker() -> void:
 	_hentikan_audio()
 	marker_terdeteksi = false
 	_bersihkan_model_ar()
-	lbl_status_atas.text = "Mencari Kartu Marker / QR..."
-	lbl_petunjuk_bawah.text = "Arahkan kamera ke kartu QR (atau tekan tombol Pilih / angka 1-4 di laptop)"
+	_atur_tampil_kartu(false)
+	lbl_status_atas.text = "Siap Scan Marker"
+	lbl_artefak_nama.text = "Belum ada objek terpilih"
+	lbl_artefak_kerajaan.text = "Siap Scan"
+	lbl_petunjuk_bawah.text = "Klik Scan Marker untuk memindai kartu, atau Pilih untuk lihat 3D tanpa marker"
 
 
 func _bersihkan_model_ar() -> void:
@@ -346,6 +352,15 @@ func _perbarui_info_artefak() -> void:
 	lbl_artefak_kerajaan.text = item["kerajaan"]
 
 
+func _atur_tampil_kartu(tampil: bool) -> void:
+	var node: Node = lbl_artefak_nama
+	while node != null and node != self:
+		if node is PanelContainer or node is Panel:
+			node.visible = tampil
+			return
+		node = node.get_parent()
+
+
 func _cari_suara_tts() -> String:
 	var suara_id := DisplayServer.tts_get_voices_for_language("id")
 	if not suara_id.is_empty():
@@ -364,6 +379,10 @@ func _hentikan_audio() -> void:
 
 
 func _on_btn_audio_pressed() -> void:
+	if not marker_terdeteksi:
+		lbl_petunjuk_bawah.text = "Munculkan objek 3D dulu (scan marker atau klik Pilih Artefak)"
+		return
+
 	audio_aktif = not audio_aktif
 	if audio_aktif:
 		var item: Dictionary = DAFTAR_ARTEFAK[indeks_artefak]
@@ -386,7 +405,10 @@ func _on_btn_reset_pressed() -> void:
 
 
 func _on_btn_pilih_pressed() -> void:
-	indeks_artefak = (indeks_artefak + 1) % DAFTAR_ARTEFAK.size()
+	if not marker_terdeteksi:
+		indeks_artefak = 0
+	else:
+		indeks_artefak = (indeks_artefak + 1) % DAFTAR_ARTEFAK.size()
 	proses_hasil_qr(DAFTAR_ARTEFAK[indeks_artefak]["kode"])
 
 
@@ -397,18 +419,26 @@ func _on_btn_kembali_pressed() -> void:
 	elif ResourceLoader.exists("res://Home (1).tscn"):
 		get_tree().change_scene_to_file("res://Home (1).tscn")
 
+
+func _buka_scanner_marker() -> void:
+	_hentikan_audio()
+	# Matikan feed kamera Godot dulu agar tidak bentrok dengan kamera browser WebAR
+	if camera_feed != null:
+		camera_feed.set_active(false)
+	var url_ar := ApiConfig.BASE_URL.trim_suffix("/") + "/ar/"
+	OS.shell_open(url_ar)
+
+
 func _pasang_tombol_mode_qr() -> void:
 	for node in find_children("*", "Label", true, false):
 		if node.text.contains("Mode Marker"):
+			node.text = "Scan Ulang"
 			var kotak := node.get_parent() as Control
 			if kotak != null:
 				var btn := Button.new()
 				btn.flat = true
 				btn.set_anchors_preset(Control.PRESET_FULL_RECT)
 				btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-				btn.pressed.connect(func():
-					_hentikan_audio()
-					OS.shell_open(ApiConfig.BASE_URL + "/ar/")
-				)
+				btn.pressed.connect(_buka_scanner_marker)
 				kotak.add_child(btn)
 			break

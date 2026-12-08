@@ -108,6 +108,7 @@ func _exit_tree() -> void:
 func _siapkan_http() -> void:
 	http_ai = HTTPRequest.new()
 	add_child(http_ai)
+	http_ai.set_tls_options(TLSOptions.client_unsafe())
 	http_ai.request_completed.connect(_on_jawaban_ai_diterima)
 
 
@@ -274,21 +275,31 @@ func _kirim_ke_ai(pertanyaan: String) -> void:
 	_sedang_memproses_ai = true
 	lbl_jawaban_ai.text = "Sedang menghubungi Pemandu Sejarah AI untuk %s..." % nama
 
+	var base_url := ApiConfig.BASE_URL.trim_suffix("/")
 	var url := "%s/api/ai/ask?prasasti=%s&question=%s" % [
-		ApiConfig.BASE_URL,
+		base_url,
 		nama.uri_encode(),
 		pertanyaan.uri_encode()
 	]
-	var err := http_ai.request(url)
+	var headers := PackedStringArray([
+		"X-Tunnel-Skip-AntiPhishing-Page: true"
+	])
+
+	print("Mengirim ke URL: ", url)
+	var err := http_ai.request(url, headers)
 	if err != OK:
 		_sedang_memproses_ai = false
+		print("Gagal start HTTPRequest, error code: ", err)
 		lbl_jawaban_ai.text = "Gagal mengirim permintaan ke server backend."
-
-
+		
 func _on_jawaban_ai_diterima(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	_sedang_memproses_ai = false
+	var teks_respons := body.get_string_from_utf8()
+	print("AI Result: ", result, " | HTTP Code: ", response_code)
+	print("AI Body: ", teks_respons)
+
 	if result == HTTPRequest.RESULT_SUCCESS and response_code == 200:
-		var json = JSON.parse_string(body.get_string_from_utf8())
+		var json = JSON.parse_string(teks_respons)
 		if json is Dictionary and json.get("status") == "success":
 			var jawaban: String = str(json.get("answer", "")).replace("**", "").strip_edges()
 			if not jawaban.is_empty():
@@ -297,8 +308,11 @@ func _on_jawaban_ai_diterima(result: int, response_code: int, _headers: PackedSt
 		elif json is Dictionary and json.has("message"):
 			lbl_jawaban_ai.text = "AI gagal menjawab: " + str(json["message"])
 			return
+		else:
+			lbl_jawaban_ai.text = "Format respons tidak sesuai: " + teks_respons.left(120)
+			return
 
-	lbl_jawaban_ai.text = "Tidak dapat terhubung ke server AI. Pastikan server backend aktif dan internet terhubung."
+	lbl_jawaban_ai.text = "Gagal terhubung (Result: %d | HTTP: %d). Cek server & internet." % [result, response_code]
 
 
 func _on_input_ai_submitted(teks: String) -> void:

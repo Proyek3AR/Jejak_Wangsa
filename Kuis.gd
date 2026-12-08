@@ -297,24 +297,40 @@ func _on_btn_kirim_nilai_pressed() -> void:
 	)
 	if err != OK:
 		btn_kirim_nilai.disabled = false
-		lbl_status_kirim.text = "Gagal terhubung ke server backend."
+		lbl_status_kirim.text = "Gagal terhubung ke server backend (kode %d)." % err
 
 
 func _on_nilai_terkirim(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-	if result == HTTPRequest.RESULT_SUCCESS and response_code == 200:
-		var json = JSON.parse_string(body.get_string_from_utf8())
-		if json is Dictionary and json.get("status") == "success":
-			var lbl_instruksi := get_node_or_null("MainVBox/ResultPanel/ResultCard/RVBox/LblInstruksiNama")
-			if lbl_instruksi:
-				lbl_instruksi.visible = false
-			input_nama.visible = false
-			btn_kirim_nilai.visible = false
-			lbl_status_kirim.add_theme_font_size_override("font_size", 16)
-			lbl_status_kirim.text = "✓ Nilai atas nama '%s' (%d / 100) berhasil tercatat di rekap guru!" % [_nama_dikirim, skor]
-			return
+	var response_text := body.get_string_from_utf8().strip_edges()
+	var json: Variant = null
+	if not response_text.is_empty():
+		json = JSON.parse_string(response_text)
+	var status_api := "success"
+	if json is Dictionary:
+		status_api = str(json.get("status", "success")).to_lower()
+
+	if result == HTTPRequest.RESULT_SUCCESS and response_code >= 200 and response_code < 300 and status_api == "success":
+		var lbl_instruksi := get_node_or_null("MainVBox/ResultPanel/ResultCard/RVBox/LblInstruksiNama")
+		if lbl_instruksi:
+			lbl_instruksi.visible = false
+		input_nama.visible = false
+		btn_kirim_nilai.visible = false
+		lbl_status_kirim.add_theme_font_size_override("font_size", 16)
+		lbl_status_kirim.text = "✓ Nilai atas nama '%s' (%d / 100) berhasil tercatat di rekap guru!" % [_nama_dikirim, skor]
+		return
 
 	btn_kirim_nilai.disabled = false
-	lbl_status_kirim.text = "Gagal mengirim nilai. Pastikan server backend aktif lalu coba lagi."
+	var detail := "kode koneksi %d" % result if result != HTTPRequest.RESULT_SUCCESS else "HTTP %d" % response_code
+	if result == HTTPRequest.RESULT_TLS_HANDSHAKE_ERROR:
+		detail = "TLS handshake gagal (kode %d)" % result
+	var pesan_server := ""
+	if json is Dictionary:
+		pesan_server = str(json.get("message", json.get("error", ""))).strip_edges()
+		if pesan_server.is_empty() and status_api != "success":
+			pesan_server = "status: " + status_api
+	lbl_status_kirim.text = "Gagal mengirim nilai (%s)." % detail
+	if not pesan_server.is_empty():
+		lbl_status_kirim.text += " " + pesan_server
 
 
 func _on_btn_kembali_pressed() -> void:

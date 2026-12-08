@@ -1,48 +1,46 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene format=3 uid="uid://c5kixnbd6p6pd"]
 
-[ext_resource type="Script" path="res://Pustaka.gd" id="1_pustaka_gd"]
-[ext_resource type="Texture2D" path="res://assets/icons/icon_home.png" id="2_home"]
-[ext_resource type="Texture2D" path="res://assets/icons/icon_peta.png" id="3_peta"]
-[ext_resource type="Texture2D" path="res://assets/icons/icon_ar_dark.png" id="4_ar_d"]
-[ext_resource type="Texture2D" path="res://assets/icons/icon_pustaka.png" id="5_pustaka"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
+[ext_resource type="Script" uid="uid://bwyrct7yvnvyp" path="res://Pustaka.gd" id="1_pustaka_gd"]
+[ext_resource type="Texture2D" uid="uid://edbt4mqr81d2" path="res://assets/icons/icon_home.png" id="2_home"]
+[ext_resource type="Texture2D" uid="uid://py7baymm6adv" path="res://assets/icons/icon_peta.png" id="3_peta"]
+[ext_resource type="Texture2D" uid="uid://d37kjm3oad06m" path="res://assets/icons/icon_ar_dark.png" id="4_ar_d"]
+[ext_resource type="Texture2D" uid="uid://cu7g4pibgh46g" path="res://assets/icons/icon_pustaka.png" id="5_pustaka"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
-bg_color = Color(0.992, 0.965, 0.925, 1)
-border_width_bottom = 1
-border_color = Color(0.92, 0.89, 0.84, 1)
 content_margin_left = 18.0
 content_margin_top = 12.0
 content_margin_right = 18.0
 content_margin_bottom = 12.0
+bg_color = Color(0.992, 0.965, 0.925, 1)
+border_width_bottom = 1
+border_color = Color(0.92, 0.89, 0.84, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_filter_normal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.90, 0.87, 0.82, 1)
+border_color = Color(0.9, 0.87, 0.82, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_filter_active"]
 content_margin_left = 16.0
 content_margin_top = 8.0
 content_margin_right = 16.0
 content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_filter_active"]
 bg_color = Color(0.49, 0.96, 0.88, 0.85)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dot_brown"]
 bg_color = Color(0.29, 0.145, 0.067, 1)
@@ -56,6 +54,33 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_white"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.93, 0.9, 0.85, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_mint"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.49, 0.96, 0.88, 0.75)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dot_peach"]
 bg_color = Color(0.98, 0.49, 0.38, 1)
 border_width_left = 4
@@ -67,6 +92,57 @@ corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_peach"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.98, 0.49, 0.38, 0.18)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sub_beige"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.973, 0.957, 0.929, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_photo_box"]
+bg_color = Color(0.955, 0.935, 0.9, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_mint"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.49, 0.96, 0.88, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_beige"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.94, 0.91, 0.86, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dot_teal"]
 bg_color = Color(0.09, 0.45, 0.41, 1)
@@ -80,116 +156,40 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_white"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.93, 0.90, 0.85, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
-content_margin_left = 18.0
-content_margin_top = 18.0
-content_margin_right = 18.0
-content_margin_bottom = 18.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sub_beige"]
-bg_color = Color(0.973, 0.957, 0.929, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-content_margin_left = 14.0
-content_margin_top = 14.0
-content_margin_right = 14.0
-content_margin_bottom = 14.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_mint"]
-bg_color = Color(0.49, 0.96, 0.88, 0.75)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-content_margin_left = 12.0
-content_margin_top = 5.0
-content_margin_right = 12.0
-content_margin_bottom = 5.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_peach"]
-bg_color = Color(0.98, 0.49, 0.38, 0.18)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-content_margin_left = 12.0
-content_margin_top = 5.0
-content_margin_right = 12.0
-content_margin_bottom = 5.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_beige"]
-bg_color = Color(0.94, 0.91, 0.86, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-content_margin_left = 12.0
-content_margin_top = 5.0
-content_margin_right = 12.0
-content_margin_bottom = 5.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_photo_box"]
-bg_color = Color(0.955, 0.935, 0.90, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_mint"]
-bg_color = Color(0.49, 0.96, 0.88, 0.85)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_teal"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
 bg_color = Color(0.09, 0.45, 0.41, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_nav"]
-bg_color = Color(0.992, 0.973, 0.941, 1)
-border_width_top = 1
-border_color = Color(0.92, 0.89, 0.84, 1)
 content_margin_left = 16.0
 content_margin_top = 10.0
 content_margin_right = 16.0
 content_margin_bottom = 12.0
+bg_color = Color(0.992, 0.973, 0.941, 1)
+border_width_top = 1
+border_color = Color(0.92, 0.89, 0.84, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nav_active"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
 bg_color = Color(0.553, 0.961, 0.894, 1)
 corner_radius_top_left = 22
 corner_radius_top_right = 22
 corner_radius_bottom_right = 22
 corner_radius_bottom_left = 22
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
 
-[node name="Pustaka" type="Control"]
+[node name="Pustaka" type="Control" unique_id=666206730]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -198,7 +198,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pustaka_gd")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1734239860]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -207,7 +207,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.992, 0.965, 0.925, 1)
 
-[node name="MainVBox" type="VBoxContainer" parent="."]
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=2132442910]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -216,15 +216,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="TopBar" type="PanelContainer" parent="MainVBox"]
+[node name="TopBar" type="PanelContainer" parent="MainVBox" unique_id=1707592104]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
 
-[node name="HBox" type="HBoxContainer" parent="MainVBox/TopBar"]
+[node name="HBox" type="HBoxContainer" parent="MainVBox/TopBar" unique_id=400695106]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BtnKembali" type="Button" parent="MainVBox/TopBar/HBox"]
+[node name="BtnKembali" type="Button" parent="MainVBox/TopBar/HBox" unique_id=942495819]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
@@ -232,18 +232,18 @@ theme_override_font_sizes/font_size = 24
 text = "←"
 flat = true
 
-[node name="Title" type="Label" parent="MainVBox/TopBar/HBox"]
+[node name="Title" type="Label" parent="MainVBox/TopBar/HBox" unique_id=1167711990]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 22
 text = "Pustaka Lini Masa"
 
-[node name="ScrollArea" type="ScrollContainer" parent="MainVBox"]
+[node name="ScrollArea" type="ScrollContainer" parent="MainVBox" unique_id=635292435]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Margin" type="MarginContainer" parent="MainVBox/ScrollArea"]
+[node name="Margin" type="MarginContainer" parent="MainVBox/ScrollArea" unique_id=608683189]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 18
@@ -251,572 +251,572 @@ theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 22
 
-[node name="VBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin"]
+[node name="VBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin" unique_id=234130856]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="FilterRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox"]
+[node name="FilterRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox" unique_id=319570741]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BtnSemua" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow"]
+[node name="BtnSemua" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow" unique_id=748136994]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_colors/font_pressed_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_filter_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_filter_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
 toggle_mode = true
 button_pressed = true
 text = "Semua Era"
 
-[node name="BtnTaruma" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow"]
+[node name="BtnTaruma" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow" unique_id=1110265165]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_colors/font_pressed_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_filter_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_filter_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
 toggle_mode = true
 text = "Tarumanagara"
 
-[node name="BtnSunda" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow"]
+[node name="BtnSunda" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/FilterRow" unique_id=984356714]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_colors/font_pressed_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_filter_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_filter_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_filter_normal")
 toggle_mode = true
 text = "Sunda Kuno"
 
-[node name="RowAbad4" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox"]
+[node name="RowAbad4" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox" unique_id=488095910]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Rail" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4"]
+[node name="Rail" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4" unique_id=1829578614]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Dot" type="Panel" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Rail"]
+[node name="Dot" type="Panel" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Rail" unique_id=1463327802]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_dot_brown")
 
-[node name="Era" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Rail"]
+[node name="Era" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Rail" unique_id=505531408]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Abad IV"
 horizontal_alignment = 1
 
-[node name="Line" type="ColorRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Rail"]
+[node name="Line" type="ColorRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Rail" unique_id=1054356930]
 custom_minimum_size = Vector2(2, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 color = Color(0.88, 0.83, 0.76, 1)
 
-[node name="Card" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4"]
+[node name="Card" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4" unique_id=201700637]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
 
-[node name="CVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card"]
+[node name="CVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card" unique_id=1633537068]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TopRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox"]
+[node name="TopRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox" unique_id=645506560]
 layout_mode = 2
 
-[node name="Pill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox/TopRow"]
+[node name="Pill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox/TopRow" unique_id=979033016]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill_mint")
 
-[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox/TopRow/Pill"]
+[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox/TopRow/Pill" unique_id=1830538932]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 11
 text = "Tarumanagara Awal"
 
-[node name="Spacer" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox/TopRow"]
+[node name="Spacer" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox/TopRow" unique_id=1531028682]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Year" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox/TopRow"]
+[node name="Year" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox/TopRow" unique_id=1026431611]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "c. 358 M"
 
-[node name="Judul" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox"]
+[node name="Judul" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox" unique_id=1249322089]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 19
 text = "Lahirnya Kerajaan Tarumanagara"
 autowrap_mode = 3
 
-[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox"]
+[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad4/Card/CVBox" unique_id=60789352]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.33, 0.25, 1)
 theme_override_font_sizes/font_size = 14
 text = "Didirikan oleh Rajadirajaguru Jayasingawarman di lembah Sungai Citarum, membuka gerbang peradaban prasasti tertua di wilayah Jawa Barat."
 autowrap_mode = 3
 
-[node name="RowAbad5" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox"]
+[node name="RowAbad5" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox" unique_id=642381853]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Rail" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5"]
+[node name="Rail" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5" unique_id=1369927360]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Dot" type="Panel" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Rail"]
+[node name="Dot" type="Panel" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Rail" unique_id=340709508]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_dot_peach")
 
-[node name="Era" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Rail"]
+[node name="Era" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Rail" unique_id=1965031921]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Abad V"
 horizontal_alignment = 1
 
-[node name="Line" type="ColorRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Rail"]
+[node name="Line" type="ColorRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Rail" unique_id=841411300]
 custom_minimum_size = Vector2(2, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 color = Color(0.88, 0.83, 0.76, 1)
 
-[node name="Card" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5"]
+[node name="Card" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5" unique_id=1475271451]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
 
-[node name="CVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card"]
+[node name="CVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card" unique_id=435480467]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TopRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox"]
+[node name="TopRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox" unique_id=8035130]
 layout_mode = 2
 
-[node name="Pill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/TopRow"]
+[node name="Pill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/TopRow" unique_id=576938198]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill_peach")
 
-[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/TopRow/Pill"]
+[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/TopRow/Pill" unique_id=1230567677]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.22, 0.12, 1)
 theme_override_font_sizes/font_size = 11
 text = "Masa Kejayaan"
 
-[node name="Spacer" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/TopRow"]
+[node name="Spacer" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/TopRow" unique_id=1468870154]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="King" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/TopRow"]
+[node name="King" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/TopRow" unique_id=1682667382]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Maharaja Purnawarman"
 
-[node name="Judul" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox"]
+[node name="Judul" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox" unique_id=158804957]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 19
 text = "Kejayaan Sri Purnawarman & 3 Prasasti"
 autowrap_mode = 3
 
-[node name="SubCiaruteun" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox"]
+[node name="SubCiaruteun" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox" unique_id=950217572]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sub_beige")
 
-[node name="SVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun"]
+[node name="SVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun" unique_id=2054885225]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Name" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox"]
+[node name="Name" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox" unique_id=2015592642]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 16
 text = "1. Prasasti Ciaruteun"
 
-[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox"]
+[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox" unique_id=1077674616]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Ciampea, Bogor • Telapak Kaki Dewa Wisnu"
 
-[node name="ImgFrame" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox"]
+[node name="ImgFrame" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox" unique_id=507120344]
 clip_children = 2
 custom_minimum_size = Vector2(0, 235)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_photo_box")
 
-[node name="ImgCiaruteun" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox/ImgFrame"]
+[node name="ImgCiaruteun" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox/ImgFrame" unique_id=1745454285]
 unique_name_in_owner = true
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox"]
+[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox" unique_id=1557446746]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.33, 0.25, 1)
 theme_override_font_sizes/font_size = 13
 text = "Batu andesit beraksara Pallawa & Sanskerta dengan pahatan sepasang telapak kaki Raja Purnawarman yang diibaratkan kaki Dewa Wisnu pelindung rakyat."
 autowrap_mode = 3
 
-[node name="BtnRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox"]
+[node name="BtnRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox" unique_id=1771550830]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Btn3D" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox/BtnRow"]
+[node name="Btn3D" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox/BtnRow" unique_id=613893355]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_mint")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_mint")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_mint")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_mint")
 text = "Lihat 3D Viewer"
 
-[node name="BtnPeta" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox/BtnRow"]
+[node name="BtnPeta" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubCiaruteun/SVBox/BtnRow" unique_id=1498103807]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_pill_beige")
-theme_override_styles/hover = SubResource("StyleBoxFlat_pill_beige")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_beige")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_beige")
 text = "Peta"
 
-[node name="SubKebonKopi" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox"]
+[node name="SubKebonKopi" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox" unique_id=1354043679]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sub_beige")
 
-[node name="KVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi"]
+[node name="KVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi" unique_id=154668715]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Name" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox"]
+[node name="Name" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox" unique_id=1010486299]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 16
 text = "2. Prasasti Kebon Kopi I"
 
-[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox"]
+[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox" unique_id=1143558691]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Cibungbulang, Bogor • Tapak Gajah Airawata"
 
-[node name="ImgFrame" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox"]
+[node name="ImgFrame" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox" unique_id=516336805]
 clip_children = 2
 custom_minimum_size = Vector2(0, 235)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_photo_box")
 
-[node name="ImgKebonKopi" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox/ImgFrame"]
+[node name="ImgKebonKopi" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox/ImgFrame" unique_id=932675513]
 unique_name_in_owner = true
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox"]
+[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubKebonKopi/KVBox" unique_id=1981953169]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.33, 0.25, 1)
 theme_override_font_sizes/font_size = 13
 text = "Dikenal sebagai Prasasti Tapak Gajah karena memuat pahatan sepasang telapak kaki gajah Airawata milik Raja Purnawarman sebagai lambang kekuatan militer."
 autowrap_mode = 3
 
-[node name="SubTugu" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox"]
+[node name="SubTugu" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox" unique_id=763564433]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sub_beige")
 
-[node name="TVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu"]
+[node name="TVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu" unique_id=1145024080]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Name" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox"]
+[node name="Name" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox" unique_id=1122693347]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 16
 text = "3. Prasasti Tugu"
 
-[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox"]
+[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox" unique_id=318333378]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Koja, Jakarta Utara • Saluran Candrabhaga & Gomati"
 
-[node name="ImgFrame" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox"]
+[node name="ImgFrame" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox" unique_id=449220261]
 clip_children = 2
 custom_minimum_size = Vector2(0, 235)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_photo_box")
 
-[node name="ImgTugu" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox/ImgFrame"]
+[node name="ImgTugu" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox/ImgFrame" unique_id=2091864255]
 unique_name_in_owner = true
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox"]
+[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad5/Card/CVBox/SubTugu/TVBox" unique_id=1338648119]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.33, 0.25, 1)
 theme_override_font_sizes/font_size = 13
 text = "Prasasti terpanjang Kerajaan Tarumanagara yang mencatat penggalian sungai sepanjang 6.122 busur (±12 km) dalam 21 hari untuk pengendalian banjir dan irigasi."
 autowrap_mode = 3
 
-[node name="RowAbad8" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox"]
+[node name="RowAbad8" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox" unique_id=1128767541]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Rail" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8"]
+[node name="Rail" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8" unique_id=1718523245]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Dot" type="Panel" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Rail"]
+[node name="Dot" type="Panel" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Rail" unique_id=27090507]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_dot_teal")
 
-[node name="Era" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Rail"]
+[node name="Era" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Rail" unique_id=294034175]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Abad VIII"
 horizontal_alignment = 1
 
-[node name="Line" type="ColorRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Rail"]
+[node name="Line" type="ColorRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Rail" unique_id=869008710]
 custom_minimum_size = Vector2(2, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 color = Color(0.88, 0.83, 0.76, 1)
 
-[node name="Card" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8"]
+[node name="Card" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8" unique_id=544848291]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
 
-[node name="CVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card"]
+[node name="CVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card" unique_id=103665217]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TopRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox"]
+[node name="TopRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox" unique_id=1730923023]
 layout_mode = 2
 
-[node name="Pill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/TopRow"]
+[node name="Pill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/TopRow" unique_id=1584356323]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill_mint")
 
-[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/TopRow/Pill"]
+[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/TopRow/Pill" unique_id=1117511911]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 11
 text = "Kerajaan Sunda Kuno"
 
-[node name="Spacer" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/TopRow"]
+[node name="Spacer" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/TopRow" unique_id=1907682064]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/TopRow"]
+[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/TopRow" unique_id=1585921688]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Leles, Garut"
 
-[node name="Judul" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox"]
+[node name="Judul" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox" unique_id=84514744]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 19
 text = "Candi Cangkuang & Arca Siwa"
 autowrap_mode = 3
 
-[node name="ImgFrame" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox"]
+[node name="ImgFrame" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox" unique_id=34956769]
 clip_children = 2
 custom_minimum_size = Vector2(0, 240)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_photo_box")
 
-[node name="ImgCangkuang" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/ImgFrame"]
+[node name="ImgCangkuang" type="TextureRect" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox/ImgFrame" unique_id=1813399246]
 unique_name_in_owner = true
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox"]
+[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox" unique_id=68780539]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.33, 0.25, 1)
 theme_override_font_sizes/font_size = 14
 text = "Satu-satunya candi Hindu di Tatar Sunda yang terbuat dari batu andesit (4,5 x 4,5 meter) dengan arca Dewa Siwa bersandar pada lembu Nandi."
 autowrap_mode = 3
 
-[node name="BtnAR" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox"]
+[node name="BtnAR" type="Button" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad8/Card/CVBox" unique_id=791767523]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_teal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_teal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_teal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_teal")
 text = "Buka AR / 3D Eksplorasi"
 
-[node name="RowAbad17" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox"]
+[node name="RowAbad17" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox" unique_id=276772315]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Rail" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17"]
+[node name="Rail" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17" unique_id=1154238601]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Dot" type="Panel" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Rail"]
+[node name="Dot" type="Panel" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Rail" unique_id=2011008536]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_dot_brown")
 
-[node name="Era" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Rail"]
+[node name="Era" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Rail" unique_id=1718155241]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Abad XVII"
 horizontal_alignment = 1
 
-[node name="Card" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17"]
+[node name="Card" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17" unique_id=1334803198]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card_white")
 
-[node name="CVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card"]
+[node name="CVBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card" unique_id=28821320]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TopRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox"]
+[node name="TopRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox" unique_id=1816627798]
 layout_mode = 2
 
-[node name="Pill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/TopRow"]
+[node name="Pill" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/TopRow" unique_id=994420129]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill_beige")
 
-[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/TopRow/Pill"]
+[node name="Lbl" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/TopRow/Pill" unique_id=911753088]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 11
 text = "Era Akulturasi"
 
-[node name="Spacer" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/TopRow"]
+[node name="Spacer" type="Control" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/TopRow" unique_id=20405713]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/TopRow"]
+[node name="Loc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/TopRow" unique_id=818398631]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Kampung Pulo"
 
-[node name="Judul" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox"]
+[node name="Judul" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox" unique_id=1545756680]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 19
 text = "Akulturasi Tradisi & Makam Arief Muhammad"
 autowrap_mode = 3
 
-[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox"]
+[node name="Desc" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox" unique_id=2042649270]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.33, 0.25, 1)
 theme_override_font_sizes/font_size = 14
 text = "Sinergi harmonis di satu kompleks Cangkuang antara candi Hindu klasik dengan makam penyebar Islam Embah Dalem Arief Muhammad."
 autowrap_mode = 3
 
-[node name="MiniRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox"]
+[node name="MiniRow" type="HBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox" unique_id=149735947]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Mini1" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow"]
+[node name="Mini1" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow" unique_id=1809900700]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_sub_beige")
 
-[node name="VBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini1"]
+[node name="VBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini1" unique_id=349517183]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="T" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini1/VBox"]
+[node name="T" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini1/VBox" unique_id=1152076490]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 13
 text = "Naskah Kulit Kayu Saeh"
 autowrap_mode = 3
 
-[node name="S" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini1/VBox"]
+[node name="S" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini1/VBox" unique_id=124756018]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Naskah Al-Qur'an kuno beraksara pegon abad ke-17."
 autowrap_mode = 3
 
-[node name="Mini2" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow"]
+[node name="Mini2" type="PanelContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow" unique_id=574533862]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_sub_beige")
 
-[node name="VBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini2"]
+[node name="VBox" type="VBoxContainer" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini2" unique_id=328161612]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="T" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini2/VBox"]
+[node name="T" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini2/VBox" unique_id=359152927]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 13
 text = "6 Rumah Adat Kampung Pulo"
 autowrap_mode = 3
 
-[node name="S" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini2/VBox"]
+[node name="S" type="Label" parent="MainVBox/ScrollArea/Margin/VBox/RowAbad17/Card/CVBox/MiniRow/Mini2/VBox" unique_id=1589047289]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.35, 0.27, 1)
 theme_override_font_sizes/font_size = 12
 text = "Tetap lestari dan dijaga ketat oleh keturunan adat."
 autowrap_mode = 3
 
-[node name="BottomNav" type="PanelContainer" parent="MainVBox"]
+[node name="BottomNav" type="PanelContainer" parent="MainVBox" unique_id=1910212600]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bottom_nav")
 
-[node name="NavHBox" type="HBoxContainer" parent="MainVBox/BottomNav"]
+[node name="NavHBox" type="HBoxContainer" parent="MainVBox/BottomNav" unique_id=1031700949]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="NavHomeItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox"]
+[node name="NavHomeItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox" unique_id=1015333382]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_transparent")
 
-[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavHomeItem"]
+[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavHomeItem" unique_id=1701959458]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavHomeItem/VBox"]
+[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavHomeItem/VBox" unique_id=1703462530]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -824,28 +824,28 @@ texture = ExtResource("2_home")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavHomeItem/VBox"]
+[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavHomeItem/VBox" unique_id=1046568954]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 13
 text = "Home"
 horizontal_alignment = 1
 
-[node name="BtnNavHome" type="Button" parent="MainVBox/BottomNav/NavHBox/NavHomeItem"]
+[node name="BtnNavHome" type="Button" parent="MainVBox/BottomNav/NavHBox/NavHomeItem" unique_id=1109033997]
 layout_mode = 2
 flat = true
 
-[node name="NavPetaItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox"]
+[node name="NavPetaItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox" unique_id=1669281965]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_transparent")
 
-[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavPetaItem"]
+[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavPetaItem" unique_id=1007093924]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavPetaItem/VBox"]
+[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavPetaItem/VBox" unique_id=1802018805]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -853,28 +853,28 @@ texture = ExtResource("3_peta")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavPetaItem/VBox"]
+[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavPetaItem/VBox" unique_id=961088930]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 13
 text = "Peta"
 horizontal_alignment = 1
 
-[node name="BtnNavPeta" type="Button" parent="MainVBox/BottomNav/NavHBox/NavPetaItem"]
+[node name="BtnNavPeta" type="Button" parent="MainVBox/BottomNav/NavHBox/NavPetaItem" unique_id=195402429]
 layout_mode = 2
 flat = true
 
-[node name="NavARItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox"]
+[node name="NavARItem" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox" unique_id=578624196]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_transparent")
 
-[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavARItem"]
+[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavARItem" unique_id=2003510996]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavARItem/VBox"]
+[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavARItem/VBox" unique_id=675292783]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -882,28 +882,28 @@ texture = ExtResource("4_ar_d")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavARItem/VBox"]
+[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavARItem/VBox" unique_id=1842900252]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29, 0.145, 0.067, 1)
 theme_override_font_sizes/font_size = 13
 text = "Kamera AR"
 horizontal_alignment = 1
 
-[node name="BtnNavAR" type="Button" parent="MainVBox/BottomNav/NavHBox/NavARItem"]
+[node name="BtnNavAR" type="Button" parent="MainVBox/BottomNav/NavHBox/NavARItem" unique_id=2073979296]
 layout_mode = 2
 flat = true
 
-[node name="NavPustakaPill" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox"]
+[node name="NavPustakaPill" type="PanelContainer" parent="MainVBox/BottomNav/NavHBox" unique_id=35973969]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_nav_active")
 
-[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavPustakaPill"]
+[node name="VBox" type="VBoxContainer" parent="MainVBox/BottomNav/NavHBox/NavPustakaPill" unique_id=509424279]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavPustakaPill/VBox"]
+[node name="Icon" type="TextureRect" parent="MainVBox/BottomNav/NavHBox/NavPustakaPill/VBox" unique_id=363075178]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -911,7 +911,7 @@ texture = ExtResource("5_pustaka")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavPustakaPill/VBox"]
+[node name="Lbl" type="Label" parent="MainVBox/BottomNav/NavHBox/NavPustakaPill/VBox" unique_id=958990499]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.35, 0.31, 1)
 theme_override_font_sizes/font_size = 13
