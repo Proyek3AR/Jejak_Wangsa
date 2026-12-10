@@ -47,6 +47,8 @@ var jumlah_benar := 0
 var pilihan_aktif := -1
 var _sedang_memuat := true
 var _nama_dikirim := ""
+var _posisi_awal_vbox_y := 0.0
+var _offset_keyboard_y := 0.0
 
 var http_soal: HTTPRequest
 var http_kirim: HTTPRequest
@@ -56,6 +58,7 @@ var style_card_active: StyleBoxFlat
 var style_badge_normal: StyleBoxFlat
 var style_badge_active: StyleBoxFlat
 
+@onready var main_vbox: Control = get_node_or_null("MainVBox")
 @onready var lbl_soal_ke: Label = %LblSoalKe
 @onready var lbl_skor: Label = %LblSkor
 @onready var lbl_persen: Label = %LblPersen
@@ -83,10 +86,39 @@ var style_badge_active: StyleBoxFlat
 func _ready() -> void:
 	_siapkan_style()
 	_siapkan_http()
+	if main_vbox != null:
+		_posisi_awal_vbox_y = main_vbox.position.y
 	result_panel.visible = false
 	input_nama.add_theme_color_override("caret_color", Color(0.29, 0.145, 0.067, 1))
 	input_nama.caret_blink = true
 	_muat_soal_dari_api()
+
+
+func _process(delta: float) -> void:
+	# Geser tampilan naik otomatis agar InputNama tidak ketutupan keyboard HP Android
+	if main_vbox == null or not result_panel.visible:
+		return
+
+	var target_geser := 0.0
+	if input_nama.visible and input_nama.has_focus():
+		var kb_px := DisplayServer.virtual_keyboard_get_height()
+		var vp_h := get_viewport_rect().size.y
+		var kb_vp := 0.0
+		if kb_px > 0:
+			var win_h := maxf(float(DisplayServer.window_get_size().y), 1.0)
+			kb_vp = (float(kb_px) / win_h) * vp_h
+		elif OS.get_name() == "Android":
+			# Fallback jika perangkat Android belum melaporkan tinggi keyboard
+			kb_vp = vp_h * 0.36
+
+		if kb_vp > 0.0:
+			var batas_aman := vp_h - kb_vp - 96.0
+			var posisi_bawah_input := (input_nama.get_global_rect().end.y - _offset_keyboard_y)
+			if posisi_bawah_input > batas_aman:
+				target_geser = -(posisi_bawah_input - batas_aman)
+
+	_offset_keyboard_y = lerpf(_offset_keyboard_y, target_geser, minf(delta * 12.0, 1.0))
+	main_vbox.position.y = _posisi_awal_vbox_y + _offset_keyboard_y
 
 
 func _siapkan_http() -> void:
@@ -278,6 +310,8 @@ func _on_btn_kirim_nilai_pressed() -> void:
 		lbl_status_kirim.text = "Isi nama kamu dulu ya sebelum mengirim nilai."
 		return
 
+	input_nama.release_focus()
+	DisplayServer.virtual_keyboard_hide()
 	_nama_dikirim = nama
 	btn_kirim_nilai.disabled = true
 	lbl_status_kirim.text = "Mengirim nilai ke server guru..."
@@ -315,7 +349,7 @@ func _on_nilai_terkirim(result: int, response_code: int, _headers: PackedStringA
 			lbl_instruksi.visible = false
 		input_nama.visible = false
 		btn_kirim_nilai.visible = false
-		lbl_status_kirim.add_theme_font_size_override("font_size", 16)
+		lbl_status_kirim.add_theme_font_size_override("font_size", 18)
 		lbl_status_kirim.text = "✓ Nilai atas nama '%s' (%d / 100) berhasil tercatat di rekap guru!" % [_nama_dikirim, skor]
 		return
 

@@ -11,7 +11,7 @@ const DAFTAR_ARTEFAK := [
 	{
 		"kode": "cangkuang",
 		"nama": "Candi Cangkuang (Abad VIII M)",
-		"kerajaan": "Garut, Jabar",
+		"kerajaan": "Sunda Kuno",
 		"model": "res://assets/models/candi_cangkuang.glb",
 		"narasi": "Candi Cangkuang terletak di Pulau Situ Cangkuang, Leles, Garut. Candi Hindu dari abad kedelapan Masehi ini berdiri harmonis berdampingan dengan makam penyebar Islam Embah Dalem Arief Muhammad."
 	},
@@ -31,10 +31,18 @@ const DAFTAR_ARTEFAK := [
 	}
 ]
 
+const FOV_DEFAULT := 70.0
+const FOV_MIN := 28.0
+const FOV_MAX := 90.0
+
 var indeks_artefak := 0
 var audio_aktif := false
 var marker_terdeteksi := false
 var sedang_drag := false
+var fov_aktif := FOV_DEFAULT
+var _sentuhan_aktif: Dictionary = {}
+var _jarak_pinch_awal := 0.0
+var _fov_pinch_awal := FOV_DEFAULT
 
 var camera_rect: TextureRect
 var camera_feed: CameraFeed
@@ -125,23 +133,25 @@ func _siapkan_layer_ar() -> void:
 	var world_env := WorldEnvironment.new()
 	var env := Environment.new()
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.85, 0.82, 0.78)
-	env.ambient_light_energy = 0.35
+	env.ambient_light_color = Color(0.92, 0.89, 0.85)
+	env.ambient_light_energy = 0.65
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	world_env.environment = env
 	ar_viewport.add_child(world_env)
 
 	var lampu_utama := DirectionalLight3D.new()
 	lampu_utama.rotation_degrees = Vector3(-45, 35, 0)
-	lampu_utama.light_energy = 1.1
+	lampu_utama.light_energy = 1.15
 	ar_viewport.add_child(lampu_utama)
 
 	var lampu_isi := DirectionalLight3D.new()
 	lampu_isi.rotation_degrees = Vector3(-20, -145, 0)
-	lampu_isi.light_energy = 0.45
+	lampu_isi.light_energy = 0.65
 	ar_viewport.add_child(lampu_isi)
 
 	ar_camera = Camera3D.new()
+	ar_camera.near = 0.05
+	ar_camera.fov = FOV_DEFAULT
 	ar_viewport.add_child(ar_camera)
 	ar_camera.look_at_from_position(Vector3(0, 0.25, 3.2), Vector3.ZERO, Vector3.UP)
 
@@ -174,6 +184,12 @@ func _aktifkan_kamera_perangkat() -> void:
 	camera_rect.texture = cam_tex
 
 
+func _terapkan_fov(fov_baru: float) -> void:
+	fov_aktif = clampf(fov_baru, FOV_MIN, FOV_MAX)
+	if ar_camera != null:
+		ar_camera.fov = fov_aktif
+
+
 func _input(event: InputEvent) -> void:
 	# Pintasan keyboard 1-4 untuk simulasi scan kartu QR saat tes di laptop
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -186,15 +202,48 @@ func _input(event: InputEvent) -> void:
 	if not marker_terdeteksi or ar_pivot == null:
 		return
 
-	# Geser jari / mouse untuk memutar objek 3D AR 360 derajat
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		sedang_drag = event.pressed
+	# Geser jari/mouse untuk putar 360 derajat, cubit 2 jari/scroll untuk zoom (via Camera FOV)
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			sedang_drag = event.pressed
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			_terapkan_fov(fov_aktif - 5.0)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			_terapkan_fov(fov_aktif + 5.0)
+	elif event is InputEventMagnifyGesture:
+		if event.factor > 0.0:
+			_terapkan_fov(fov_aktif / event.factor)
 	elif event is InputEventMouseMotion and sedang_drag:
 		ar_pivot.rotate_y(event.relative.x * 0.01)
 		ar_pivot.rotate_x(clampf(event.relative.y * 0.008, -0.5, 0.5))
+	elif event is InputEventScreenTouch:
+		if event.pressed:
+			_sentuhan_aktif[event.index] = event.position
+			sedang_drag = true
+			if _sentuhan_aktif.size() == 2:
+				var titik: Array = _sentuhan_aktif.values()
+				var p0: Vector2 = titik[0]
+				var p1: Vector2 = titik[1]
+				_jarak_pinch_awal = p0.distance_to(p1)
+				_fov_pinch_awal = fov_aktif
+		else:
+			_sentuhan_aktif.erase(event.index)
+			if _sentuhan_aktif.size() < 2:
+				_jarak_pinch_awal = 0.0
+			if _sentuhan_aktif.is_empty():
+				sedang_drag = false
 	elif event is InputEventScreenDrag:
-		ar_pivot.rotate_y(event.relative.x * 0.01)
-		ar_pivot.rotate_x(clampf(event.relative.y * 0.008, -0.5, 0.5))
+		_sentuhan_aktif[event.index] = event.position
+		if _sentuhan_aktif.size() >= 2:
+			var titik: Array = _sentuhan_aktif.values()
+			var p0: Vector2 = titik[0]
+			var p1: Vector2 = titik[1]
+			var jarak_kini: float = p0.distance_to(p1)
+			if _jarak_pinch_awal > 10.0 and jarak_kini > 10.0:
+				_terapkan_fov(_fov_pinch_awal * (_jarak_pinch_awal / jarak_kini))
+		else:
+			ar_pivot.rotate_y(event.relative.x * 0.01)
+			ar_pivot.rotate_x(clampf(event.relative.y * 0.008, -0.5, 0.5))
 
 
 func _process(delta: float) -> void:
@@ -217,7 +266,7 @@ func proses_hasil_qr(teks_qr: String) -> void:
 			_atur_tampil_kartu(true)
 			_tampilkan_model_ar(DAFTAR_ARTEFAK[i])
 			lbl_status_atas.text = "Marker Terdeteksi ✓"
-			lbl_petunjuk_bawah.text = "Geser layar untuk memutar model 3D " + DAFTAR_ARTEFAK[i]["nama"]
+			lbl_petunjuk_bawah.text = "Geser untuk putar & cubit/scroll untuk zoom " + DAFTAR_ARTEFAK[i]["nama"]
 			return
 
 	lbl_status_atas.text = "QR tidak dikenali"
@@ -242,6 +291,7 @@ func _bersihkan_model_ar() -> void:
 		child.queue_free()
 	ar_pivot.rotation = Vector3.ZERO
 	ar_pivot.scale = Vector3.ONE
+	_terapkan_fov(FOV_DEFAULT)
 
 
 func _tampilkan_model_ar(item: Dictionary) -> void:
@@ -271,6 +321,7 @@ func _tampilkan_model_ar(item: Dictionary) -> void:
 		ar_pivot.add_child(wadah)
 
 	# Animasi muncul (pop-in) saat marker terdeteksi
+	_terapkan_fov(FOV_DEFAULT)
 	ar_pivot.scale = Vector3(0.05, 0.05, 0.05)
 	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(ar_pivot, "scale", Vector3.ONE, 0.35)
@@ -397,7 +448,7 @@ func _on_btn_audio_pressed() -> void:
 		lbl_petunjuk_bawah.text = "Memutar narasi " + item["nama"]
 	else:
 		_hentikan_audio()
-		lbl_petunjuk_bawah.text = "Geser layar untuk memutar model 3D"
+		lbl_petunjuk_bawah.text = "Geser untuk putar & cubit/scroll untuk zoom 3D"
 
 
 func _on_btn_reset_pressed() -> void:

@@ -51,13 +51,25 @@ const DATA_PRASASTI := {
 	}
 }
 
+const FOV_DEFAULT := 65.0
+const FOV_MIN := 28.0
+const FOV_MAX := 88.0
+
 var artefak_aktif := "ciaruteun"
 var posisi_drag := false
 var audio_aktif := false
 var _sedang_memproses_ai := false
+var fov_aktif := FOV_DEFAULT
+var _sentuhan_aktif: Dictionary = {}
+var _jarak_pinch_awal := 0.0
+var _fov_pinch_awal := FOV_DEFAULT
+var _posisi_awal_vbox_y := 0.0
+var _offset_keyboard_y := 0.0
 
 var http_ai: HTTPRequest
+var viewer_camera: Camera3D
 
+@onready var main_vbox: Control = get_node_or_null("MainVBox")
 @onready var model_pivot: Node3D = %ModelPivot
 @onready var lbl_judul: Label = %LblJudul
 @onready var lbl_lokasi_singkat: Label = %LblLokasiSingkat
@@ -78,6 +90,9 @@ var http_ai: HTTPRequest
 
 func _ready() -> void:
 	_siapkan_http()
+	_siapkan_pencahayaan_dan_kamera()
+	if main_vbox != null:
+		_posisi_awal_vbox_y = main_vbox.position.y
 
 	if get_tree().has_meta("situs_aktif"):
 		var kode := str(get_tree().get_meta("situs_aktif"))
@@ -101,6 +116,32 @@ func _ready() -> void:
 	_pilih_tab("transliterasi")
 
 
+func _process(delta: float) -> void:
+	# Geser tampilan naik otomatis agar kolom Tanya AI tidak ketutupan keyboard HP Android
+	if main_vbox == null or input_tanya_ai == null:
+		return
+
+	var target_geser := 0.0
+	if input_tanya_ai.visible and input_tanya_ai.has_focus():
+		var kb_px := DisplayServer.virtual_keyboard_get_height()
+		var vp_h := get_viewport_rect().size.y
+		var kb_vp := 0.0
+		if kb_px > 0:
+			var win_h := maxf(float(DisplayServer.window_get_size().y), 1.0)
+			kb_vp = (float(kb_px) / win_h) * vp_h
+		elif OS.get_name() == "Android":
+			kb_vp = vp_h * 0.38
+
+		if kb_vp > 0.0:
+			var batas_aman := vp_h - kb_vp - 32.0
+			var posisi_bawah_input := (input_tanya_ai.get_global_rect().end.y - _offset_keyboard_y)
+			if posisi_bawah_input > batas_aman:
+				target_geser = -(posisi_bawah_input - batas_aman)
+
+	_offset_keyboard_y = lerpf(_offset_keyboard_y, target_geser, minf(delta * 12.0, 1.0))
+	main_vbox.position.y = _posisi_awal_vbox_y + _offset_keyboard_y
+
+
 func _exit_tree() -> void:
 	DisplayServer.tts_stop()
 
@@ -110,6 +151,40 @@ func _siapkan_http() -> void:
 	add_child(http_ai)
 	http_ai.set_tls_options(TLSOptions.client_unsafe())
 	http_ai.request_completed.connect(_on_jawaban_ai_diterima)
+
+
+func _siapkan_pencahayaan_dan_kamera() -> void:
+	if model_pivot == null:
+		return
+	var vp := model_pivot.get_parent() as SubViewport
+	if vp == null:
+		return
+
+	vp.own_world_3d = true
+	viewer_camera = vp.get_node_or_null("Camera3D") as Camera3D
+	if viewer_camera != null:
+		viewer_camera.near = 0.05
+		viewer_camera.fov = FOV_DEFAULT
+		fov_aktif = FOV_DEFAULT
+
+	# Tambahkan WorldEnvironment + lampu isi agar model 3D tidak pernah menghitam saat diputar/zoom
+	if vp.get_node_or_null("AutoWorldEnv") == null:
+		var world_env := WorldEnvironment.new()
+		world_env.name = "AutoWorldEnv"
+		var env := Environment.new()
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(0.95, 0.92, 0.88)
+		env.ambient_light_energy = 0.75
+		env.tonemap_mode = Environment.TONE_MAPPER_ACES
+		world_env.environment = env
+		vp.add_child(world_env)
+
+	if vp.get_node_or_null("LampuIsiBelakang") == null:
+		var lampu_isi := DirectionalLight3D.new()
+		lampu_isi.name = "LampuIsiBelakang"
+		lampu_isi.rotation_degrees = Vector3(-25, -145, 0)
+		lampu_isi.light_energy = 0.75
+		vp.add_child(lampu_isi)
 
 
 func _muat_model_3d(path: String) -> void:
@@ -128,6 +203,8 @@ func _muat_model_3d(path: String) -> void:
 	model_pivot.add_child(wadah)
 	_sesuaikan_ukuran_model(wadah, 1.6)
 	_perbaiki_material_model(wadah)
+	model_pivot.scale = Vector3.ONE
+	_terapkan_fov(FOV_DEFAULT)
 
 
 func _perbaiki_material_model(node: Node) -> void:
@@ -228,6 +305,7 @@ func _cari_suara_tts() -> String:
 		return str(semua_suara[0].get("id", ""))
 	return ""
 
+
 func _on_btn_play_audio_pressed() -> void:
 	audio_aktif = not audio_aktif
 	if audio_aktif:
@@ -248,25 +326,69 @@ func _on_btn_play_audio_pressed() -> void:
 		lbl_audio_sub.text = "02:14 • Kajian Epigrafi & Sejarah"
 
 
+func _terapkan_fov(fov_baru: float) -> void:
+	fov_aktif = clampf(fov_baru, FOV_MIN, FOV_MAX)
+	if viewer_camera != null:
+		viewer_camera.fov = fov_aktif
+
+
 func _on_viewer_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		posisi_drag = event.pressed
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			posisi_drag = event.pressed
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			_terapkan_fov(fov_aktif - 5.0)
+			accept_event()
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			_terapkan_fov(fov_aktif + 5.0)
+			accept_event()
+	elif event is InputEventMagnifyGesture:
+		if event.factor > 0.0:
+			_terapkan_fov(fov_aktif / event.factor)
+		accept_event()
 	elif event is InputEventMouseMotion and posisi_drag:
 		model_pivot.rotate_y(event.relative.x * 0.01)
 		model_pivot.rotate_x(event.relative.y * 0.01)
+	elif event is InputEventScreenTouch:
+		if event.pressed:
+			_sentuhan_aktif[event.index] = event.position
+			if _sentuhan_aktif.size() == 2:
+				var titik: Array = _sentuhan_aktif.values()
+				var p0: Vector2 = titik[0]
+				var p1: Vector2 = titik[1]
+				_jarak_pinch_awal = p0.distance_to(p1)
+				_fov_pinch_awal = fov_aktif
+		else:
+			_sentuhan_aktif.erase(event.index)
+			if _sentuhan_aktif.size() < 2:
+				_jarak_pinch_awal = 0.0
 	elif event is InputEventScreenDrag:
-		model_pivot.rotate_y(event.relative.x * 0.01)
-		model_pivot.rotate_x(event.relative.y * 0.01)
+		_sentuhan_aktif[event.index] = event.position
+		if _sentuhan_aktif.size() >= 2:
+			var titik: Array = _sentuhan_aktif.values()
+			var p0: Vector2 = titik[0]
+			var p1: Vector2 = titik[1]
+			var jarak_kini: float = p0.distance_to(p1)
+			if _jarak_pinch_awal > 10.0 and jarak_kini > 10.0:
+				_terapkan_fov(_fov_pinch_awal * (_jarak_pinch_awal / jarak_kini))
+			accept_event()
+		else:
+			model_pivot.rotate_y(event.relative.x * 0.01)
+			model_pivot.rotate_x(event.relative.y * 0.01)
 
 
 func _on_btn_reset_3d_pressed() -> void:
 	model_pivot.rotation = Vector3.ZERO
+	_terapkan_fov(FOV_DEFAULT)
 
 
 func _kirim_ke_ai(pertanyaan: String) -> void:
 	if pertanyaan.is_empty():
 		lbl_jawaban_ai.text = "Tulis pertanyaanmu dulu ya, atau klik salah satu pertanyaan cepat di atas."
 		return
+
+	input_tanya_ai.release_focus()
+	DisplayServer.virtual_keyboard_hide()
 
 	if _sedang_memproses_ai:
 		http_ai.cancel_request()
@@ -291,7 +413,8 @@ func _kirim_ke_ai(pertanyaan: String) -> void:
 		_sedang_memproses_ai = false
 		print("Gagal start HTTPRequest, error code: ", err)
 		lbl_jawaban_ai.text = "Gagal mengirim permintaan ke server backend."
-		
+
+
 func _on_jawaban_ai_diterima(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	_sedang_memproses_ai = false
 	var teks_respons := body.get_string_from_utf8()
