@@ -1,3 +1,3 @@
 extends Node
 
-const BASE_URL := "http://localhost:3000"
+const BASE_URL := "https://jejak-wangsa.vercel.app"

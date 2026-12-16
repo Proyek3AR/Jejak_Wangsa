@@ -149,7 +149,6 @@ func _exit_tree() -> void:
 func _siapkan_http() -> void:
 	http_ai = HTTPRequest.new()
 	add_child(http_ai)
-	http_ai.set_tls_options(TLSOptions.client_unsafe())
 	http_ai.request_completed.connect(_on_jawaban_ai_diterima)
 
 
@@ -403,12 +402,9 @@ func _kirim_ke_ai(pertanyaan: String) -> void:
 		nama.uri_encode(),
 		pertanyaan.uri_encode()
 	]
-	var headers := PackedStringArray([
-		"X-Tunnel-Skip-AntiPhishing-Page: true"
-	])
 
 	print("Mengirim ke URL: ", url)
-	var err := http_ai.request(url, headers)
+	var err := http_ai.request(url)
 	if err != OK:
 		_sedang_memproses_ai = false
 		print("Gagal start HTTPRequest, error code: ", err)
