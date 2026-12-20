@@ -70,6 +70,7 @@ var http_ai: HTTPRequest
 var viewer_camera: Camera3D
 
 @onready var main_vbox: Control = get_node_or_null("MainVBox")
+@onready var scroll_area: ScrollContainer = get_node_or_null("MainVBox/ScrollArea") as ScrollContainer
 @onready var model_pivot: Node3D = %ModelPivot
 @onready var lbl_judul: Label = %LblJudul
 @onready var lbl_lokasi_singkat: Label = %LblLokasiSingkat
@@ -114,6 +115,44 @@ func _ready() -> void:
 
 	_muat_model_3d(str(info.get("model", "")))
 	_pilih_tab("transliterasi")
+
+	lbl_jawaban_ai.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl_jawaban_ai.clip_text = false
+	lbl_jawaban_ai.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	_aktifkan_touch_scroll(self)
+
+
+func _aktifkan_touch_scroll(node: Node) -> void:
+	if node is ScrollContainer:
+		node.mouse_filter = Control.MOUSE_FILTER_PASS
+		node.scroll_deadzone = 15
+		_atur_mouse_filter_anak_scroll(node)
+	for child in node.get_children():
+		_aktifkan_touch_scroll(child)
+
+
+func _atur_mouse_filter_anak_scroll(node: Node) -> void:
+	for child in node.get_children():
+		if child is ScrollBar or child is ScrollContainer or child is SubViewportContainer:
+			continue
+		if child is Control:
+			# Biarkan area 3D viewer tetap menangkap sentuhan untuk putar 360° & pinch-zoom
+			if child.gui_input.is_connected(_on_viewer_gui_input):
+				continue
+			if child is BaseButton or child is LineEdit or child is TextEdit:
+				child.mouse_filter = Control.MOUSE_FILTER_PASS
+			else:
+				child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_atur_mouse_filter_anak_scroll(child)
+
+
+func _gulir_ke_bawah_ai() -> void:
+	if scroll_area == null:
+		return
+	await get_tree().process_frame
+	var vbar := scroll_area.get_v_scroll_bar()
+	if vbar != null:
+		scroll_area.scroll_vertical = int(vbar.max_value)
 
 
 func _process(delta: float) -> void:
@@ -423,6 +462,7 @@ func _on_jawaban_ai_diterima(result: int, response_code: int, _headers: PackedSt
 			var jawaban: String = str(json.get("answer", "")).replace("**", "").strip_edges()
 			if not jawaban.is_empty():
 				lbl_jawaban_ai.text = jawaban
+				_gulir_ke_bawah_ai()
 				return
 		elif json is Dictionary and json.has("message"):
 			lbl_jawaban_ai.text = "AI gagal menjawab: " + str(json["message"])

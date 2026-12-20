@@ -2,11 +2,11 @@ extends Control
 
 const DATA_SITUS := {
 	"cangkuang": {
-		"nama": "Candi Cangkuang & Situ Cangkuang",
+		"nama": "Candi Cangkuang & Situs Cangkuang",
 		"era": "Abad VIII Masehi • Sunda Kuno",
 		"lokasi": "Kec. Leles, Kabupaten Garut, Jawa Barat",
 		"tag": "Satu-satunya Candi Hindu di Tatar Sunda",
-		"ket": "Candi Hindu unik di pulau kecil Situ Cangkuang yang berdampingan harmonis dengan makam Embah Dalem Arief Muhammad.",
+		"ket": "Candi Hindu unik di pulau kecil Situs Cangkuang yang berdampingan harmonis dengan makam Embah Dalem Arief Muhammad.",
 		"kategori": "sunda",
 		"foto": "foto_cangkuang"
 	},

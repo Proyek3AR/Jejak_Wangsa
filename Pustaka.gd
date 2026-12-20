@@ -20,7 +20,38 @@ func _ready() -> void:
 	_muat_foto(img_kebonkopi, "foto_kebonkopi")
 	_muat_foto(img_tugu, "foto_tugu")
 	_muat_foto(img_cangkuang, "foto_cangkuang")
+	_sembunyikan_tombol_tidak_dipakai(self)
 	_pilih_filter("semua")
+	_aktifkan_touch_scroll(self)
+	
+func _sembunyikan_tombol_tidak_dipakai(node: Node) -> void:
+	for child in node.get_children():
+		# Ubah "BtnAR" menjadi "Footer" jika kotak teks bawah mau dihilangkan sekalian
+		if child is CanvasItem and (child.name.begins_with("Btn3D") or child.name == "BtnAR"):
+			child.visible = false
+			continue
+		_sembunyikan_tombol_tidak_dipakai(child)
+
+
+func _aktifkan_touch_scroll(node: Node) -> void:
+	if node is ScrollContainer:
+		node.mouse_filter = Control.MOUSE_FILTER_PASS
+		node.scroll_deadzone = 15
+		_atur_mouse_filter_anak_scroll(node)
+	for child in node.get_children():
+		_aktifkan_touch_scroll(child)
+
+
+func _atur_mouse_filter_anak_scroll(node: Node) -> void:
+	for child in node.get_children():
+		if child is ScrollBar or child is ScrollContainer:
+			continue
+		if child is Control:
+			if child is BaseButton or child is LineEdit or child is TextEdit:
+				child.mouse_filter = Control.MOUSE_FILTER_PASS
+			else:
+				child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_atur_mouse_filter_anak_scroll(child)
 
 
 func _muat_foto(target: TextureRect, nama_file: String) -> void:
@@ -68,19 +99,9 @@ func _on_btn_sunda_pressed() -> void:
 	_pilih_filter("sunda")
 
 
-func _on_btn_3d_viewer_pressed() -> void:
-	if ResourceLoader.exists("res://DetailPrasasti.tscn"):
-		get_tree().change_scene_to_file("res://DetailPrasasti.tscn")
-
-
 func _on_btn_peta_pressed() -> void:
 	if ResourceLoader.exists("res://PetaLiniMasa.tscn"):
 		get_tree().change_scene_to_file("res://PetaLiniMasa.tscn")
-
-
-func _on_btn_ar_pressed() -> void:
-	if ResourceLoader.exists("res://ARCamera.tscn"):
-		get_tree().change_scene_to_file("res://ARCamera.tscn")
 
 
 func _on_btn_kembali_pressed() -> void:
@@ -88,3 +109,9 @@ func _on_btn_kembali_pressed() -> void:
 		get_tree().change_scene_to_file("res://Home.tscn")
 	elif ResourceLoader.exists("res://Home (1).tscn"):
 		get_tree().change_scene_to_file("res://Home (1).tscn")
+
+func _on_btn_3d_viewer_pressed() -> void:
+	pass
+
+func _on_btn_ar_pressed() -> void:
+	pass
